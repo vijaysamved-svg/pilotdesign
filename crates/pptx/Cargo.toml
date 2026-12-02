@@ -1,0 +1,29 @@
+[package]
+name = "pilotdesign-pptx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotDesign PowerPoint (PPTX) export: pages as slides of editable shapes, pictures and text"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotdesign-geom = { workspace = true }
+pilotdesign-color = { workspace = true }
+pilotdesign-doc = { workspace = true }
+pilotdesign-fonts = { workspace = true }
+pilotdesign-compose = { workspace = true }
+pilotdesign-images = { workspace = true }
+skrifa = { workspace = true }
+thiserror = { workspace = true }
+craft-opc = { workspace = true }
+craft-pptx = { workspace = true }
+craft-image-codecs = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+zip = { workspace = true }
+image = { workspace = true, features = ["png"] }
+pilotdesign-fonts = { workspace = true, features = ["testing"] }
+quick-xml = { workspace = true }

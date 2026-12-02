@@ -1,0 +1,17 @@
+[package]
+name = "pilotdesign-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotDesign tools: pointer events in, commands and overlays out (Selection, Direct Selection, frames, Type, Hand, Zoom…)"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotdesign-geom = { workspace = true }
+pilotdesign-color = { workspace = true }
+pilotdesign-doc = { workspace = true }
+pilotdesign-compose = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

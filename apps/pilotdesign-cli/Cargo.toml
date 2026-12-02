@@ -1,0 +1,28 @@
+[package]
+name = "pilotdesign-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "pilotdesign-cli"
+path = "src/main.rs"
+
+[dependencies]
+pilotdesign-engine = { workspace = true }
+pilotdesign-render = { workspace = true }
+pilotdesign-doc = { workspace = true }
+pilotdesign-geom = { workspace = true }
+pilotdesign-color = { workspace = true }
+pilotdesign-compose = { workspace = true }
+pilotdesign-format = { workspace = true }
+pilotdesign-pdf = { workspace = true }
+pilotdesign-mcp = { workspace = true }
+craft-file-formats = { workspace = true }
+craft-image-codecs = { workspace = true }
+image = { workspace = true }
+serde_json = { workspace = true }

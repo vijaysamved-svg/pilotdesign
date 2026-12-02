@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=PilotDesign
+GenericName=Page Layout
+Comment=Lay out magazines, books and print documents
+Exec=pilotdesign %F
+TryExec=pilotdesign
+Icon=com.deskpilot.pilotdesign
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.deskpilot.pilotdesign
+Categories=Graphics;Publishing;
+MimeType=application/x-pilotdesign;application/vnd.adobe.indesign-idml-package;
+Keywords=layout;page;desktop publishing;dtp;magazine;book;indesign;idml;typesetting;

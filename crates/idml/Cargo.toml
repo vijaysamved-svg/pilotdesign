@@ -1,0 +1,24 @@
+[package]
+name = "pilotdesign-idml"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotDesign IDML (InDesign Markup Language) import and export"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotdesign-geom = { workspace = true }
+pilotdesign-color = { workspace = true }
+pilotdesign-doc = { workspace = true }
+pilotdesign-images = { workspace = true }
+craft-idml = { workspace = true }
+craft-xml = { workspace = true }
+craft-file-formats = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+pilotdesign-compose = { workspace = true }
+zip = { workspace = true }

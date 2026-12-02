@@ -1,0 +1,22 @@
+[package]
+name = "pilotdesign-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotDesign MCP server: JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-mcp-server = { workspace = true }
+pilotdesign-engine = { workspace = true }
+pilotdesign-render = { workspace = true }
+pilotdesign-tools = { workspace = true }
+craft-file-formats = { workspace = true }
+pilotdesign-geom = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+image = { workspace = true, features = ["png"] }

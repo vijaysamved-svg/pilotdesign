@@ -1,0 +1,28 @@
+[package]
+name = "pilotdesign-compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotDesign text composition: paragraph composer (Knuth–Plass), hyphenation, justification, columns, threading, wrap"
+
+[lints]
+workspace = true
+
+[dependencies]
+unicode-bidi = { workspace = true }
+unicode-segmentation = { workspace = true }
+unicode-bidi-mirroring = { workspace = true }
+unicode-script = { workspace = true }
+pilotdesign-geom = { workspace = true }
+pilotdesign-color = { workspace = true }
+pilotdesign-doc = { workspace = true }
+pilotdesign-fonts = { workspace = true }
+log = { workspace = true }
+regex = { workspace = true }
+fancy-regex = { workspace = true }
+miniz_oxide = "0.8"
+hypher = { version = "0.1.8", default-features = false, features = ["alloc", "croatian", "dutch", "french", "german", "greek", "italian", "portuguese", "spanish", "norwegian", "danish", "hindi", "marathi", "bengali", "assamese", "gujarati", "panjabi", "oriya", "tamil", "telugu", "kannada", "malayalam"] }
+
+[dev-dependencies]
+pilotdesign-fonts = { workspace = true, features = ["testing"] }
+proptest = { workspace = true }

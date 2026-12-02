@@ -1,0 +1,20 @@
+[package]
+name = "pilotdesign-doc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotDesign document model: spreads, pages, parents, layers, frames, stories, styles, swatches"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotdesign-geom = { workspace = true }
+pilotdesign-color = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

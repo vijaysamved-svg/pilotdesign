@@ -1,0 +1,62 @@
+{
+  "id": "pilotdesign",
+  "name": "PilotDesign",
+  "upgradeCode": "49E87D30-BB68-4896-AA1D-F45C833CFC3C",
+  "sources": [
+    "pilotdesign.wxs",
+    "installer-ui.wxs"
+  ],
+  "icon": "assets/app-icon/pilotdesign.ico",
+  "localization": [],
+  "extensions": [],
+  "payloads": [
+    "NOTICE",
+    "pilotdesign-cli.exe",
+    "pilotdesign.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\Pilotdesign.Idml\\shell\\open\\command",
+      "",
+      "\"[#PilotdesignExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.idml\\OpenWithProgids",
+      "Pilotdesign.Idml",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotdesign.exe",
+      "FriendlyAppName",
+      "PilotDesign"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotdesign.exe\\shell\\open\\command",
+      "",
+      "\"[#PilotdesignExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotdesign.exe\\SupportedTypes",
+      ".pilotdesign",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotdesign.exe\\SupportedTypes",
+      ".idml",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\pilotdesign.exe",
+      "",
+      "[#PilotdesignExe]"
+    ]
+  ],
+  "mode": "dualScope"
+}
