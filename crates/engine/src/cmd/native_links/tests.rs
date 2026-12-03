@@ -160,7 +160,7 @@ fn the_absolute_file_wins_and_otherwise_the_one_with_the_bytes() {
     wait(&mut s);
     let a = asset(&s, id);
     assert_eq!(status(&s, id), Some(LinkStatus::Ok));
-    assert_eq!(a.link.as_deref(), Some(copy.0.join("links/art.png").to_string_lossy().as_ref()));
+    assert_eq!(a.link.as_deref().map(std::path::Path::new), Some(copy.0.join("links/art.png").as_path()));
     assert_eq!(a.link_fingerprint, Some(fingerprint_from(&std::fs::metadata(copy.0.join("links/art.png")).unwrap())));
     assert_eq!(a.data.load().unwrap().as_slice(), png(30));
 }

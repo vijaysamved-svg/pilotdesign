@@ -77,4 +77,4 @@ jobs:
       - name: Download every library first (some tests read them offline, as upstream's CI does)
         run: cargo fetch --locked
       - name: Run the tests
-        run: cargo test --locked -p pilotdesign-engine -p pilotdesign-ui-egui --no-fail-fast -- --test-threads=2
+        run: cargo test --locked -p pilotdesign-engine -p pilotdesign-ui-egui --no-fail-fast -- --test-threads=1
