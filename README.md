@@ -3,6 +3,10 @@
 <h1 align="center">PilotDesign</h1>
 <p align="center"><b>Page layout for print and screen: frames, text flow, master pages, PDF and IDML.</b><br>Part of <b>DeskPilot Studio</b>, the one dashboard for every creative and office tool.</p>
 
+<p align="center"><img src="docs/deskpilot/screenshot.png" alt="PilotDesign running in DeskPilot Studio" width="900"></p>
+
+*PilotDesign built from this repository and running on Windows (our own screenshot).*
+
 ## What it is
 
 PilotDesign is one of the engines of **DeskPilot Studio**. In the Studio it backs the **Design (page layout)** editor: the Studio's
