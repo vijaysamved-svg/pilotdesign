@@ -623,7 +623,7 @@ mod open_bytes_tests {
         let native = s.execute("file.serialize", &json!({})).unwrap();
         for (name, title) in [
             ("Brochure.designcraft", "Brochure"),
-            ("Brochure.PilotDesign", "Brochure"),
+            ("Brochure.DesignCraft", "Brochure"),
             ("Brochure", "Brochure"),
             ("Brochure.v2", "Brochure.v2"),
             ("Brochure.indd", "Brochure.indd"),
@@ -633,7 +633,7 @@ mod open_bytes_tests {
             // Names that aren't ASCII: cutting the extension's length off the end of the last one
             // would land inside its `é`.
             ("Präsentation.designcraft", "Präsentation"),
-            ("日本.PILOTDESIGN", "日本"),
+            ("日本.DESIGNCRAFT", "日本"),
             ("é", "é"),
             ("épilotdesign", "épilotdesign"),
         ] {

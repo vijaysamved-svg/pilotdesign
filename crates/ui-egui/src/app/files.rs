@@ -910,7 +910,7 @@ pub(crate) mod browser_import_tests {
                 ("Brochure.v2.designcraft", "Brochure.v2"),
                 ("Brochure.indd", "Brochure.indd"),
                 ("Brochure.INDT", "Brochure.INDT"),
-                ("日本.PILOTDESIGN", "日本"),
+                ("日本.DESIGNCRAFT", "日本"),
                 (".designcraft", ".designcraft"),
                 ("Brochure", "Brochure"),
             ] {
