@@ -289,7 +289,7 @@ fn validate_pdf(args: &[String]) -> Result<(), String> {
 
 /// `thumbnail FILE OUT [SIZE]`: the first-page preview saved in a `.designcraft` file, as a PNG
 /// whose longer side is at most SIZE pixels (never enlarged). It is the freedesktop thumbnailer
-/// (`packaging/linux/com.deskpilot.designcraft.thumbnailer`), so it only reads the preview: a file
+/// (`packaging/linux/com.deskpilot.pilotdesign.thumbnailer`), so it only reads the preview: a file
 /// without one fails, and the file manager keeps the file type's icon.
 fn thumbnail(args: &[String]) -> Result<(), String> {
     const USAGE: &str = "usage: pilotdesign-cli thumbnail FILE.designcraft OUT.png [SIZE]";

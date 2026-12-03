@@ -267,7 +267,7 @@ fn app_icon() -> Option<egui::IconData> {
     let png: &[u8] = if pilotdesign_ui_egui::channel::is_nightly() {
         include_bytes!("../../../assets/app-icon/pilotdesign-nightly.png")
     } else {
-        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.deskpilot.designcraft.png")
+        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.deskpilot.pilotdesign.png")
     };
     eframe::icon_data::from_png_bytes(png).map_err(|e| log::warn!("app icon: {e}")).ok()
 }

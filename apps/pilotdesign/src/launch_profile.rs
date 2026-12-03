@@ -52,7 +52,7 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>) -> Vec<Pat
     {
         let mut roots = vec![PathBuf::from("/usr/bin/pilotdesign"), PathBuf::from("/usr/local/bin/pilotdesign"), PathBuf::from("/opt/pilotdesign")];
         if let Some(home) = abs_env(&env, "HOME") {
-            roots.push(home.join(".var/app/com.deskpilot.designcraft"));
+            roots.push(home.join(".var/app/com.deskpilot.pilotdesign"));
         }
         roots
     }
@@ -63,8 +63,8 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>) -> Vec<Pat
         if let Some(home) = abs_env(&env, "HOME") {
             let library = home.join("Library");
             roots.push(library.join("Preferences/PilotDesign.plist"));
-            roots.push(library.join("Preferences/com.deskpilot.designcraft.plist"));
-            roots.push(library.join("Saved Application State/com.deskpilot.designcraft.savedState"));
+            roots.push(library.join("Preferences/com.deskpilot.pilotdesign.plist"));
+            roots.push(library.join("Saved Application State/com.deskpilot.pilotdesign.savedState"));
             roots.push(home.join("Applications/PilotDesign.app"));
         }
         roots
