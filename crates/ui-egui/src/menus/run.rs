@@ -7,7 +7,7 @@ use super::{DesignApp, ScreenMode, Value, json};
 use crate::app::file_dialogs::{Bound, with_path};
 
 /// A path the save dialog returned, with `ext` (the Save documents as format) added unless the name
-/// already ends in `.idml` or `.pilotdesign`: "Brochure" and "Issue 3.1" save as "Brochure.idml"
+/// already ends in `.idml` or `.designcraft`: "Brochure" and "Issue 3.1" save as "Brochure.idml"
 /// and "Issue 3.1.idml". A name with one of those is kept as typed; its extension decides the
 /// format (see `file.save`).
 pub(crate) fn with_save_extension(path: &str, ext: &str) -> String {

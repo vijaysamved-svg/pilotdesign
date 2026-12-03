@@ -618,7 +618,7 @@ fn find_scope_form_buttons_retain_nonempty_hits_and_change_all() {
     assert_eq!(app.session.doc().unwrap().doc.story(sid).unwrap().text, "red red | red");
     app.run("edit.redo", json!({})).unwrap();
     let native = app.run("file.serialize", json!({})).unwrap();
-    app.run("file.openBytes", json!({"name": "scope.pilotdesign", "base64": native["base64"]})).unwrap();
+    app.run("file.openBytes", json!({"name": "scope.designcraft", "base64": native["base64"]})).unwrap();
     assert_eq!(app.session.doc().unwrap().doc.story(sid).unwrap().text, "blue blue | red");
 }
 
@@ -708,7 +708,7 @@ fn find_scope_form_word_reselection_limits_count_and_change_buttons() {
 #[test]
 fn find_scope_form_failed_native_drop_alert_releases_bounds() {
     let directory = tempfile::tempdir().unwrap();
-    let path = directory.path().join("broken.pilotdesign");
+    let path = directory.path().join("broken.designcraft");
     std::fs::write(&path, b"not a native document").unwrap();
     for dismissal in ["OK", "Escape", "control"] {
         let (mut app, ctx, screen, sid) = scope_dialog();

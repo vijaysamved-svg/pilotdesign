@@ -559,7 +559,7 @@ fn diagonal_lines_dialog_is_refused_after_its_document_is_reverted() {
     let mut app = DesignApp::new(pilotdesign_engine::Session::new(), crate::Services::default());
     let tid = table_document_for_diagonals(&mut app);
     let dir = tempfile::tempdir().unwrap();
-    app.run("file.saveAs", json!({"path": dir.path().join("diagonal.pilotdesign")})).unwrap();
+    app.run("file.saveAs", json!({"path": dir.path().join("diagonal.designcraft")})).unwrap();
     app.run("table.setCell", json!({"row": 1, "col": 1, "text": "unsaved"})).unwrap();
     app.run("app.diagonalLinesDialog", json!({})).unwrap();
     app.ui.dialog.as_mut().unwrap().fields.insert("lines".into(), json!("crossed"));
@@ -1106,7 +1106,7 @@ fn text_frame_options_from_the_type_tool_are_refused_after_revert() {
     let mut app = crate::DesignApp::new(pilotdesign_engine::Session::new(), crate::Services::default());
     app.run("file.new", json!({})).unwrap();
     let dir = tempfile::tempdir().unwrap();
-    app.run("file.saveAs", json!({"path": dir.path().join("revert.pilotdesign")})).unwrap();
+    app.run("file.saveAs", json!({"path": dir.path().join("revert.designcraft")})).unwrap();
     let a = app.run("frame.create", json!({"rect": [36, 36, 300, 120], "content": "text", "text": "Unsaved"})).unwrap();
     app.run("text.select", json!({"story": a["story"], "anchor": 1})).unwrap();
     let mut d = Dialog::new("textFrameOptions", json!({}));

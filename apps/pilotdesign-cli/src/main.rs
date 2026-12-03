@@ -1,7 +1,7 @@
 //! Headless PilotDesign.
 //!
 //! ```text
-//! pilotdesign-cli run [--in FILE.pilotdesign|FILE.idml | --sample] [--cmd ID[=JSON]]... [--page N] [--scale S] [--pdf-options JSON] [--export OUT.png|.jpg|.pdf|.pilotdesign|.idml|.epub|.pptx|.html|.rtf|.txt] [--all-pages DIR]
+//! pilotdesign-cli run [--in FILE.designcraft|FILE.idml | --sample] [--cmd ID[=JSON]]... [--page N] [--scale S] [--pdf-options JSON] [--export OUT.png|.jpg|.pdf|.designcraft|.idml|.epub|.pptx|.html|.rtf|.txt] [--all-pages DIR]
 //!                                      # --page, --scale and --pdf-options apply to the exports that follow them
 //!                                      # .rtf and .txt hold the story being edited or of the selected frame
 //! pilotdesign-cli commands [FILTER]   # list commands (JSON), optionally only ids/labels/menus containing FILTER
@@ -16,7 +16,7 @@
 //! pilotdesign-cli bench FILE [--runs N]  # the same measurements on one document
 //! pilotdesign-cli validate-pdf FILE.pdf [--standard x4|x1a]   # the built-in PDF/X-4 or PDF/X-1a checks (default: the
 //!                                      # file's own GTS_PDFXVersion)
-//! pilotdesign-cli thumbnail FILE.pilotdesign OUT.png [SIZE]   # the file's first-page preview, fitted to SIZE
+//! pilotdesign-cli thumbnail FILE.designcraft OUT.png [SIZE]   # the file's first-page preview, fitted to SIZE
 //!                                      # (the freedesktop thumbnailer for Linux file managers)
 //! pilotdesign-cli links                   # Discord, website, app page and GitHub links
 //! pilotdesign-cli --version               # print the version
@@ -42,7 +42,7 @@ use pilotdesign_engine::Session;
 use serde_json::{Value, json};
 
 /// The usage block. Shared by `--help` (stdout, success) and an unknown command (stderr, failure).
-const USAGE: &str = "usage: pilotdesign-cli run [--in FILE | --sample] [--cmd ID[=JSON]]... [--page N] [--scale S] [--pdf-options JSON] [--export OUT] [--all-pages DIR]\n         (--page, --scale and --pdf-options apply to the exports that follow them)\n       pilotdesign-cli commands [FILTER]\n       pilotdesign-cli describe COMMAND\n       pilotdesign-cli script [FILE|-] [--in FILE | --sample] [--connect PORT] [--save OUT] [--export OUT] [--keep-going]\n       pilotdesign-cli app [--port PORT] COMMAND [JSON] | --method METHOD [JSON]\n       pilotdesign-cli mcp [--connect PORT] [--sample] [--automation-read-root DIR]... [--automation-write-root DIR]...\n         the roots confine every file the agent's commands read (open, placed images, data sources, libraries) and\n         write (save, export, package) to those folders, links followed. Each may be given more than once; a kind\n         left out grants none of its access.\n         They run the in-process server, so they conflict with --connect (a running app is not confined by them).\n       pilotdesign-cli perf [--pages N] [--frames N] [--chars N] [--images N] [--runs N] [--strict]\n       pilotdesign-cli bench FILE [--runs N]\n       pilotdesign-cli validate-pdf FILE.pdf [--standard x4|x1a]  # built-in PDF/X checks (including visible unembedded fonts; the standard defaults to the file's own)\n       pilotdesign-cli thumbnail FILE.pilotdesign OUT.png [SIZE]  # the saved first-page preview, at most SIZE px\n       pilotdesign-cli links\n       pilotdesign-cli --version";
+const USAGE: &str = "usage: pilotdesign-cli run [--in FILE | --sample] [--cmd ID[=JSON]]... [--page N] [--scale S] [--pdf-options JSON] [--export OUT] [--all-pages DIR]\n         (--page, --scale and --pdf-options apply to the exports that follow them)\n       pilotdesign-cli commands [FILTER]\n       pilotdesign-cli describe COMMAND\n       pilotdesign-cli script [FILE|-] [--in FILE | --sample] [--connect PORT] [--save OUT] [--export OUT] [--keep-going]\n       pilotdesign-cli app [--port PORT] COMMAND [JSON] | --method METHOD [JSON]\n       pilotdesign-cli mcp [--connect PORT] [--sample] [--automation-read-root DIR]... [--automation-write-root DIR]...\n         the roots confine every file the agent's commands read (open, placed images, data sources, libraries) and\n         write (save, export, package) to those folders, links followed. Each may be given more than once; a kind\n         left out grants none of its access.\n         They run the in-process server, so they conflict with --connect (a running app is not confined by them).\n       pilotdesign-cli perf [--pages N] [--frames N] [--chars N] [--images N] [--runs N] [--strict]\n       pilotdesign-cli bench FILE [--runs N]\n       pilotdesign-cli validate-pdf FILE.pdf [--standard x4|x1a]  # built-in PDF/X checks (including visible unembedded fonts; the standard defaults to the file's own)\n       pilotdesign-cli thumbnail FILE.designcraft OUT.png [SIZE]  # the saved first-page preview, at most SIZE px\n       pilotdesign-cli links\n       pilotdesign-cli --version";
 
 /// `script --help`: the script syntax, otherwise only in `describe script.run` and docs/agents.md.
 const SCRIPT_HELP: &str = r#"usage: pilotdesign-cli script [FILE|-] [--in FILE | --sample] [--connect PORT] [--save OUT] [--export OUT] [--keep-going]
@@ -70,8 +70,8 @@ Most commands ignore parameters they do not know instead of rejecting them: chec
 with `pilotdesign-cli describe COMMAND`.
 
 Options:
-  --in FILE / --sample   open a document (.pilotdesign or .idml) or the sample first
-  --save OUT             save as .pilotdesign after the script succeeds
+  --in FILE / --sample   open a document (.designcraft or .idml) or the sample first
+  --save OUT             save as .designcraft after the script succeeds
   --export OUT           export after the script succeeds (.pdf, .idml, .epub, .pptx, .png, .jpg); repeatable
   --keep-going           run every step, recording failures as {"error": ...} results
 
@@ -287,12 +287,12 @@ fn validate_pdf(args: &[String]) -> Result<(), String> {
     if valid { Ok(()) } else { Err(format!("{path} failed {name} validation")) }
 }
 
-/// `thumbnail FILE OUT [SIZE]`: the first-page preview saved in a `.pilotdesign` file, as a PNG
+/// `thumbnail FILE OUT [SIZE]`: the first-page preview saved in a `.designcraft` file, as a PNG
 /// whose longer side is at most SIZE pixels (never enlarged). It is the freedesktop thumbnailer
-/// (`packaging/linux/com.deskpilot.pilotdesign.thumbnailer`), so it only reads the preview: a file
+/// (`packaging/linux/com.deskpilot.designcraft.thumbnailer`), so it only reads the preview: a file
 /// without one fails, and the file manager keeps the file type's icon.
 fn thumbnail(args: &[String]) -> Result<(), String> {
-    const USAGE: &str = "usage: pilotdesign-cli thumbnail FILE.pilotdesign OUT.png [SIZE]";
+    const USAGE: &str = "usage: pilotdesign-cli thumbnail FILE.designcraft OUT.png [SIZE]";
     let [input, out, rest @ ..] = args else { return Err(USAGE.into()) };
     let size = match rest {
         [] => None,
@@ -455,7 +455,7 @@ impl Export {
         Ok(match ext.as_deref() {
             None | Some("png" | "jpg" | "jpeg") => Export::Image,
             Some("pdf") => Export::Pdf,
-            Some("pilotdesign") => Export::Document,
+            Some("designcraft") => Export::Document,
             Some("idml") => Export::Command("file.exportIdml"),
             Some("epub") => Export::Command("file.exportEpub"),
             Some("pptx") => Export::Pptx,
@@ -463,7 +463,7 @@ impl Export {
             // The story being edited or of the selected frame.
             Some("rtf" | "txt") => Export::Command("file.exportText"),
             Some(_) => {
-                return Err(format!("--export {out}: unknown file type (.png, .jpg, .pdf, .pilotdesign, .idml, .epub, .pptx, .html, .rtf, .txt)"));
+                return Err(format!("--export {out}: unknown file type (.png, .jpg, .pdf, .designcraft, .idml, .epub, .pptx, .html, .rtf, .txt)"));
             }
         })
     }

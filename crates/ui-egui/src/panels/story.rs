@@ -946,7 +946,7 @@ mod optical_margin_sdk_tests {
     #[test]
     fn ui_story_optical_margin_actual_native_save_reopen_keeps_both_flag_values_and_exact_persistent_document() {
         let owned = OwnedDocumentDirectory::new();
-        let path = owned.0.join("Story optical margin.pilotdesign");
+        let path = owned.0.join("Story optical margin.designcraft");
         let path = path.to_str().unwrap().to_owned();
         let (app, made) = fixture();
         let mut h = harness(app, 460.0);

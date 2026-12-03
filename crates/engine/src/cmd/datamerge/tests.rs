@@ -675,7 +675,7 @@ fn images_resolve_in_order_and_roles_win() {
     new_doc(&mut s, 1);
     write(&data.join("doc.csv"), "Photo\ndocpic.png\n");
     exec(&mut s, "data.source.select", json!({"path": data.join("doc.csv")}));
-    exec(&mut s, "file.save", json!({"path": docs.join("layout.pilotdesign")}));
+    exec(&mut s, "file.save", json!({"path": docs.join("layout.designcraft")}));
     let frame = exec(&mut s, "frame.create", json!({"rect": [0.0, 0.0, 200.0, 100.0], "content": "graphic"}));
     exec(&mut s, "data.placeholder.add", json!({"field": "Photo", "role": "image", "item": frame["id"]}));
     exec(&mut s, "data.options", json!({"center": false, "linkImages": true, "fitting": "fitProportionally"}));
@@ -995,7 +995,7 @@ fn a_non_image_file_beside_the_data_does_not_hide_the_image_beside_the_document(
     let mut s = Session::new();
     new_doc(&mut s, 1);
     exec(&mut s, "data.source.select", json!({"path": data.join("cards.csv")}));
-    exec(&mut s, "file.save", json!({"path": docs.join("layout.pilotdesign")}));
+    exec(&mut s, "file.save", json!({"path": docs.join("layout.designcraft")}));
     let frame = exec(&mut s, "frame.create", json!({"rect": [36.0, 36.0, 80.0, 80.0], "content": "graphic"}));
     exec(&mut s, "data.placeholder.add", json!({"field": "Photo", "item": frame["id"]}));
     exec(&mut s, "data.options", json!({"linkImages": true}));
@@ -1220,7 +1220,7 @@ fn check_preview_update_save(session: &mut Session, dir: &Path, csv: &Path, id: 
     assert!(texts(session).iter().any(|t| t.contains("<<Name>>")));
 
     exec(session, "data.preview", json!({"record": 2}));
-    let path = dir.join("saved.pilotdesign");
+    let path = dir.join("saved.designcraft");
     exec(session, "file.save", json!({"path": path}));
     let saved = crate::cmd::from_bytes(&std::fs::read(&path).unwrap()).unwrap();
     assert!(!saved.stories.values().any(|st| st.text.contains("Grace")));
@@ -1231,7 +1231,7 @@ fn check_preview_update_save(session: &mut Session, dir: &Path, csv: &Path, id: 
     session.recovery_dir = Some(rec.clone());
     crate::recovery::save(session, &rec).unwrap();
     let uid = session.documents()[0].uid;
-    let recovered = crate::cmd::from_bytes(&std::fs::read(rec.join(format!("{uid}.pilotdesign"))).unwrap()).unwrap();
+    let recovered = crate::cmd::from_bytes(&std::fs::read(rec.join(format!("{uid}.designcraft"))).unwrap()).unwrap();
     assert!(!recovered.stories.values().any(|st| st.text.contains("Grace")));
     assert!(texts(session).iter().any(|t| t.contains("Grace")), "recovery writes the stash and leaves the preview on screen");
     exec(session, "file.new", json!({}));
@@ -1273,7 +1273,7 @@ fn check_inline_rows_and_invalid_requests() {
 }
 
 fn check_saved_relative_source(dir: &Path, csv: &Path) {
-    let fresh = dir.join("fresh.pilotdesign");
+    let fresh = dir.join("fresh.designcraft");
     let mut s = Session::new();
     new_doc(&mut s, 1);
     exec(&mut s, "file.save", json!({"path": fresh}));
@@ -1393,14 +1393,14 @@ fn relative_path_and_reopen() {
         status: SourceStatus::Missing,
         warnings: vec![],
     });
-    resolve_sources_on_open(&mut doc, Some(&b.join("doc.pilotdesign")));
+    resolve_sources_on_open(&mut doc, Some(&b.join("doc.designcraft")));
     assert_eq!(doc.data_merge.sources[0].status, SourceStatus::Ok);
     assert_eq!(doc.data_merge.sources[0].path.as_deref(), Some(csv.to_string_lossy().as_ref()));
 
     let mut s = Session::new();
     new_doc(&mut s, 1);
     exec(&mut s, "data.source.select", json!({"path": csv}));
-    let saved = a.join("layout.pilotdesign");
+    let saved = a.join("layout.designcraft");
     exec(&mut s, "file.save", json!({"path": saved}));
     let mut s2 = Session::new();
     exec(&mut s2, "file.open", json!({"path": saved}));

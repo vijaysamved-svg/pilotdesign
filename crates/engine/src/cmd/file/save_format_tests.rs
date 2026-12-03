@@ -44,7 +44,7 @@ fn a_save_to_an_idml_name_writes_idml() {
     t.execute("file.open", &json!({"path": path.to_str().unwrap()})).unwrap();
     assert!(texts(&t).contains("Hello IDML"), "{}", texts(&t));
     // Any other name is PilotDesign's own format, as before.
-    let native = dir.join("Brochure.pilotdesign");
+    let native = dir.join("Brochure.designcraft");
     s.execute("file.saveAs", &json!({"path": native.to_str().unwrap()})).unwrap();
     assert!(!pilotdesign_idml::is_idml(&std::fs::read(&native).unwrap()));
     let _ = std::fs::remove_dir_all(dir);
@@ -111,7 +111,7 @@ fn the_save_format_preference_takes_only_known_formats() {
     let old: crate::Prefs = serde_json::from_str(r#"{"linkTextFiles": true}"#).unwrap();
     assert_eq!(old.save_format, crate::SaveFormat::Pilotdesign);
     assert_eq!(crate::SaveFormat::of_path("/a/B.IDML"), crate::SaveFormat::Idml);
-    assert_eq!(crate::SaveFormat::of_path("/a/B.pilotdesign"), crate::SaveFormat::Pilotdesign);
+    assert_eq!(crate::SaveFormat::of_path("/a/B.designcraft"), crate::SaveFormat::Pilotdesign);
     assert_eq!(crate::SaveFormat::of_path("/a/idml"), crate::SaveFormat::Pilotdesign, "a name, not an extension");
 }
 
@@ -137,7 +137,7 @@ fn an_idml_save_that_would_lose_content_is_refused_unless_allowed() {
     assert!(s.doc().unwrap().is_dirty() && s.doc().unwrap().path.is_none(), "the document is as it was");
 
     // Saved as PilotDesign, nothing is lost and nothing is asked.
-    s.execute("file.saveAs", &json!({"path": dir.join("Notes.pilotdesign").to_string_lossy()})).unwrap();
+    s.execute("file.saveAs", &json!({"path": dir.join("Notes.designcraft").to_string_lossy()})).unwrap();
     // Allowed, the IDML is written; the document's own file is then IDML, and ⌘S is refused again
     // while there is something to lose.
     s.execute("file.saveAs", &json!({"path": path.to_string_lossy(), "allowLoss": true})).unwrap();

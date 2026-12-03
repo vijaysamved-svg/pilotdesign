@@ -43,7 +43,7 @@ fn document_with_links(doc: &Path, links: &[&str]) -> Session {
 #[test]
 fn links_to_other_computers_never_reach_the_file_system() {
     let dir = folder("remote");
-    let doc = dir.join("doc.pilotdesign");
+    let doc = dir.join("doc.designcraft");
     let mut s = document_with_links(&doc, &[UNC, FILE_URL]);
     let (rows, seen) = crate::io::touched(|| {
         let rows = s.execute("links.list", &json!({})).unwrap();
@@ -85,7 +85,7 @@ fn links_to_other_computers_never_reach_the_file_system() {
     assert!(seen.iter().all(|p| p.starts_with(&dir)), "{seen:?}");
     assert_eq!(opened.doc().unwrap().doc.data_merge.sources[0].status, pilotdesign_doc::SourceStatus::Missing);
     let book = dir.join("b.dcbook");
-    std::fs::write(&book, json!({"documents": [UNC.replace("x.png", "c.pilotdesign"), FILE_URL.replace("x.png", "c.pilotdesign")]}).to_string())
+    std::fs::write(&book, json!({"documents": [UNC.replace("x.png", "c.designcraft"), FILE_URL.replace("x.png", "c.designcraft")]}).to_string())
         .unwrap();
     s.execute("book.open", &json!({"path": book.to_string_lossy()})).unwrap();
     let (list, seen) = crate::io::touched(|| s.execute("book.list", &json!({})).unwrap());
@@ -98,7 +98,7 @@ fn links_to_other_computers_never_reach_the_file_system() {
 fn a_relative_link_resolves_beside_the_document() {
     let dir = folder("relative");
     std::fs::write(dir.join("logo.png"), png()).unwrap();
-    let mut s = document_with_links(&dir.join("doc.pilotdesign"), &["logo.png"]);
+    let mut s = document_with_links(&dir.join("doc.designcraft"), &["logo.png"]);
     let (rows, seen) = crate::io::touched(|| s.execute("links.list", &json!({})).unwrap());
     assert_eq!(rows[0]["status"], "ok", "{rows}");
     assert!(rows[0]["refused"].is_null());
@@ -109,7 +109,7 @@ fn a_relative_link_resolves_beside_the_document() {
 #[test]
 fn a_relative_link_in_an_unsaved_document_is_missing() {
     // With no document path there is nothing to resolve against; the working directory is not used.
-    let mut s = document_with_links(Path::new("doc.pilotdesign"), &["logo.png", "img/logo.png"]);
+    let mut s = document_with_links(Path::new("doc.designcraft"), &["logo.png", "img/logo.png"]);
     s.doc_mut().unwrap().path = None;
     let (rows, seen) = crate::io::touched(|| s.execute("links.list", &json!({})).unwrap());
     assert!(seen.is_empty(), "{seen:?}");
@@ -129,7 +129,7 @@ fn relink_folder_never_leaves_the_chosen_folder() {
     let outside = dir.join("outside.png");
     std::fs::write(&outside, png()).unwrap();
     let encoded = format!("file:{}", outside.to_string_lossy().replace('/', "%2F"));
-    let mut s = document_with_links(&dir.join("doc.pilotdesign"), &[&encoded]);
+    let mut s = document_with_links(&dir.join("doc.designcraft"), &[&encoded]);
     let (out, seen) =
         crate::io::touched(|| s.execute("links.relinkFolder", &json!({"dir": chosen.to_string_lossy(), "missingOnly": false})).unwrap());
     assert_eq!(out["relinked"], 0, "{out}");
@@ -147,7 +147,7 @@ fn relink_folder_takes_the_chosen_folder_as_one_folder() {
     std::fs::create_dir_all(dir.join("a/b")).unwrap();
     let elsewhere = dir.join("a/b/x.png");
     std::fs::write(&elsewhere, png()).unwrap();
-    let mut s = document_with_links(&dir.join("doc.pilotdesign"), &["x.png"]);
+    let mut s = document_with_links(&dir.join("doc.designcraft"), &["x.png"]);
     let (out, seen) =
         crate::io::touched(|| s.execute("links.relinkFolder", &json!({"dir": chosen.to_string_lossy(), "missingOnly": false})).unwrap());
     assert_eq!(out["relinked"], 0, "{out}");
@@ -167,7 +167,7 @@ fn relink_folder_takes_the_chosen_folder_as_one_folder() {
     std::os::unix::fs::symlink(inner.join("sub"), dir.join("alias")).unwrap();
     let beside_alias = dir.join("x.png");
     std::fs::write(&beside_alias, png()).unwrap();
-    let mut s = document_with_links(&dir.join("doc.pilotdesign"), &["x.png"]);
+    let mut s = document_with_links(&dir.join("doc.designcraft"), &["x.png"]);
     let (out, seen) = crate::io::touched(|| {
         s.execute("links.relinkFolder", &json!({"dir": dir.join("alias").join("..").to_string_lossy(), "missingOnly": false})).unwrap()
     });

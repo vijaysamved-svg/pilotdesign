@@ -249,9 +249,9 @@ mod framework {
                             let modified = stat.exists.then_some(stat.modified).flatten();
                             let tex = modified.and_then(|m| recent_preview_texture(&ctx, path, Some(m)));
                             let there = stat.exists;
-                            // The name without `.pilotdesign`.
+                            // The name without `.designcraft`.
                             let label = crate::menus::recent_label(path);
-                            let name = label.strip_suffix(".pilotdesign").unwrap_or(&label).to_string();
+                            let name = label.strip_suffix(".designcraft").unwrap_or(&label).to_string();
                             let face = |painter: &egui::Painter, cr: egui::Rect| {
                                 let page = egui::Rect::from_center_size(cr.center() - egui::vec2(0.0, 14.0), egui::vec2(80.0, 100.0));
                                 if let Some(tex) = &tex {
@@ -341,7 +341,7 @@ mod tests {
         for activate in [Key::Space, Key::Enter] {
             let mut app = DesignApp::new(pilotdesign_engine::Session::new(), crate::Services::default());
             for file in ["last-recent", "missing-preview", "first-recent"] {
-                app.session.prefs.note_recent_file(&format!("/nonexistent/pilotdesign-start-test/{file}.pilotdesign"));
+                app.session.prefs.note_recent_file(&format!("/nonexistent/pilotdesign-start-test/{file}.designcraft"));
             }
             let ctx = crate::test_window::context();
             crate::theme::install_fonts(&ctx, "");
@@ -394,7 +394,7 @@ mod tests {
                 assert!(focused(&h, "missing-preview"), "Right focuses the next recent file");
                 key(&mut h, activate);
                 let dialog = h.state().ui.dialog.as_ref().expect("Space opens the recent-file error");
-                assert_eq!(dialog.fields["file"], "missing-preview.pilotdesign");
+                assert_eq!(dialog.fields["file"], "missing-preview.designcraft");
             } else {
                 key(&mut h, Key::Tab);
                 assert!(focused(&h, "Letter"), "Tab leaves the recent group and enters the presets");

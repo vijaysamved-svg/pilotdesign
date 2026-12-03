@@ -2460,7 +2460,7 @@ fn confirm_part4(app: &mut DesignApp, d: Dialog) -> Result<Value, String> {
                 prefs["rtlFeatures"] = json!(d.b("rtlFeatures"));
             }
             // Save documents as (File Handling): only a format the dialog shows.
-            if let Some(format) = Some(d.s("saveFormat")).filter(|f| f == "pilotdesign" || f == "idml") {
+            if let Some(format) = Some(d.s("saveFormat")).filter(|f| f == "designcraft" || f == "idml") {
                 prefs["saveFormat"] = json!(format);
             }
             // No document open: the Units & Increments new documents start with, saved with the

@@ -3,7 +3,7 @@
 //! closing a document removes its file; after a crash `file.recovery.open` reopens what was left
 //! there as unsaved documents that remember where they were saved.
 //!
-//! A recovery entry is `<uid>.pilotdesign` (the document) plus `<uid>.json` (`{"path", "title",
+//! A recovery entry is `<uid>.designcraft` (the document) plus `<uid>.json` (`{"path", "title",
 //! "saved"}`: the original file, the title, and when it was written).
 //!
 //! Document uids start at 1 in every process, so each running app keeps its entries in a folder
@@ -419,7 +419,7 @@ fn remove_emptied(dir: &Path) {
         let name = name.to_string_lossy();
         let numbered = path.file_stem().and_then(std::ffi::OsStr::to_str).is_some_and(|s| s.parse::<u64>().is_ok());
         // Metadata whose document has gone, and a file a crash left half written.
-        if (numbered && name.ends_with(".json")) || (name.starts_with(".pilotdesign-recovery-") && name.ends_with(".tmp")) {
+        if (numbered && name.ends_with(".json")) || (name.starts_with(".designcraft-recovery-") && name.ends_with(".tmp")) {
             left.push(path);
         } else if name != LOCK {
             return;
@@ -447,7 +447,7 @@ fn move_entries(from: &Path, own: &Path) {
 }
 
 fn files(dir: &Path, uid: u64) -> (PathBuf, PathBuf) {
-    (dir.join(format!("{uid}.pilotdesign")), dir.join(format!("{uid}.json")))
+    (dir.join(format!("{uid}.designcraft")), dir.join(format!("{uid}.json")))
 }
 
 /// The bytes of the recovery entry file at `path`, which must be a regular file: the folder was
@@ -1579,7 +1579,7 @@ fn publish_recovery_written(
     };
     validate_recovery_dir(dir)?;
     let mut tmp = tempfile::Builder::new()
-        .prefix(".pilotdesign-recovery-")
+        .prefix(".designcraft-recovery-")
         .suffix(".tmp")
         .tempfile_in(dir)
         .map_err(|e| EngineError::Other(format!("{}: {e}", path.display())))?;
@@ -1698,7 +1698,7 @@ fn occupied_uids(dir: &Path) -> Result<std::collections::HashSet<u64>> {
     for entry in entries {
         let entry = entry.map_err(|e| EngineError::Other(format!("{}: {e}", dir.display())))?;
         let path = entry.path();
-        if matches!(path.extension().and_then(std::ffi::OsStr::to_str), Some("json" | "pilotdesign"))
+        if matches!(path.extension().and_then(std::ffi::OsStr::to_str), Some("json" | "designcraft"))
             && let Some(uid) = path.file_stem().and_then(std::ffi::OsStr::to_str).and_then(|s| s.parse().ok())
         {
             ids.insert(uid);
@@ -1728,7 +1728,7 @@ pub fn list(dir: &Path) -> Vec<(u64, Value)> {
     let Ok(rd) = std::fs::read_dir(dir) else { return out };
     for e in rd.flatten() {
         let p = e.path();
-        if p.extension().and_then(std::ffi::OsStr::to_str) != Some("pilotdesign") {
+        if p.extension().and_then(std::ffi::OsStr::to_str) != Some("designcraft") {
             continue;
         }
         let Some(uid) = p.file_stem().and_then(std::ffi::OsStr::to_str).and_then(|s| s.parse::<u64>().ok()) else { continue };
@@ -1853,7 +1853,7 @@ mod file_tests {
         let dir = std::env::temp_dir().join(format!("dc-recovery-corrupt-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join("7.pilotdesign"), b"not a document").unwrap();
+        std::fs::write(dir.join("7.designcraft"), b"not a document").unwrap();
         std::fs::write(dir.join("7.json"), b"[1, 2]").unwrap();
         let mut s = Session::new();
         s.recovery_dir = Some(dir.clone());
@@ -1866,7 +1866,7 @@ mod file_tests {
     fn revert_and_save_a_copy() {
         let dir = std::env::temp_dir().join(format!("dc-revert-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        let (a, copy) = (dir.join("a.pilotdesign"), dir.join("copy.pilotdesign"));
+        let (a, copy) = (dir.join("a.designcraft"), dir.join("copy.designcraft"));
         let mut s = Session::new();
         s.execute("file.new", &json!({})).unwrap();
         assert!(s.execute("file.revert", &json!({})).is_err(), "never saved");

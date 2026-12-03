@@ -92,7 +92,7 @@ fn justification_form_sets_auto_leading_and_single_word_justification() {
 
     // Saved and opened again, natively and through IDML.
     let native = st(&mut h).run("file.serialize", json!({})).unwrap();
-    st(&mut h).run("file.openBytes", json!({"name": "justify.pilotdesign", "base64": native["base64"]})).unwrap();
+    st(&mut h).run("file.openBytes", json!({"name": "justify.designcraft", "base64": native["base64"]})).unwrap();
     assert_eq!(both(&mut h, &story_value, 0), (json!(1.5), json!("center")));
     let idml = st(&mut h).run("file.exportIdml", json!({})).unwrap();
     st(&mut h).run("file.openBytes", json!({"name": "justify.idml", "base64": idml["base64"]})).unwrap();
@@ -277,7 +277,7 @@ fn style_options_form_named_instance_widget_and_api_agree() {
         assert_eq!(styles.para("UI VF").unwrap().based_on.as_deref(), Some("Base VF"));
         current = selected;
         let native = app.run("file.serialize", json!({})).unwrap();
-        app.run("file.openBytes", json!({"name": "vf.pilotdesign", "base64": native["base64"]})).unwrap();
+        app.run("file.openBytes", json!({"name": "vf.designcraft", "base64": native["base64"]})).unwrap();
         assert_eq!(app.session.doc().unwrap().doc.styles.resolve_para_style("UI VF").1.font_style, selected);
     }
 }

@@ -527,7 +527,7 @@ fn file_name_variable_updates_on_save_as_including_parent_pages() {
 
     // Save As updates the title, bumps revision, and invalidates cached compositions.
     let rev_before = s.doc().unwrap().revision;
-    let saved_path = dir.path().join("CatalogEdition.pilotdesign");
+    let saved_path = dir.path().join("CatalogEdition.designcraft");
     s.execute("file.saveAs", &json!({"path": saved_path.to_string_lossy()})).unwrap();
     assert_eq!(s.doc().unwrap().doc.title, "CatalogEdition");
     assert!(!s.doc().unwrap().is_dirty());
@@ -538,7 +538,7 @@ fn file_name_variable_updates_on_save_as_including_parent_pages() {
     assert_eq!(visible_glyphs(&s, parent_sid, None), "CatalogEdition".len());
 
     // A failed Save As leaves the current title and File Name variable intact.
-    let missing = dir.path().join("missing/Other.pilotdesign");
+    let missing = dir.path().join("missing/Other.designcraft");
     assert!(s.execute("file.saveAs", &json!({"path": missing.to_string_lossy()})).is_err());
     assert_eq!(s.doc().unwrap().doc.title, "CatalogEdition");
     assert_eq!(listed(&mut s), "CatalogEdition");
@@ -559,7 +559,7 @@ fn file_name_variable_updates_on_save_as_including_parent_pages() {
     assert_eq!(s.doc().unwrap().doc.title, "Issue");
 
     // Reopening a file renamed on disk reflects its current file name.
-    let renamed = dir.path().join("RenamedBook.pilotdesign");
+    let renamed = dir.path().join("RenamedBook.designcraft");
     std::fs::rename(&saved_path, &renamed).unwrap();
     let mut reopened = Session::new();
     reopened.execute("file.open", &json!({"path": renamed.to_string_lossy()})).unwrap();

@@ -42,7 +42,7 @@ fn book_failure(command: &str) {
     let mut chapters = Vec::new();
     for i in 0..3 {
         s.execute("file.new", &json!({})).unwrap();
-        let path = temp.path().join(format!("chapter-{i}.pilotdesign"));
+        let path = temp.path().join(format!("chapter-{i}.designcraft"));
         s.execute("file.saveAs", &json!({"path": path})).unwrap();
         chapters.push(path);
     }

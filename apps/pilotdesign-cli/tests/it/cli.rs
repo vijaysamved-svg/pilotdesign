@@ -15,7 +15,7 @@ fn bench_without_spreads_reports_an_error_instead_of_panicking() {
             let _ = std::fs::remove_file(&self.0);
         }
     }
-    let path = std::env::temp_dir().join(format!("dc-cli-empty-bench-{}.pilotdesign", std::process::id()));
+    let path = std::env::temp_dir().join(format!("dc-cli-empty-bench-{}.designcraft", std::process::id()));
     assert!(std::fs::symlink_metadata(&path).is_err_and(|error| error.kind() == std::io::ErrorKind::NotFound));
     let fixture = Fixture(path);
     let mut document = pilotdesign_doc::Document::new(&Default::default());
@@ -36,7 +36,7 @@ fn bench_without_spreads_reports_an_error_instead_of_panicking() {
 fn script_from_stdin_with_references_saves_and_exports() {
     let dir = std::env::temp_dir().join(format!("dc-cli-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let (doc, png) = (dir.join("a.pilotdesign"), dir.join("a.png"));
+    let (doc, png) = (dir.join("a.designcraft"), dir.join("a.png"));
     let mut child = cli()
         .args(["script", "-", "--save", doc.to_str().unwrap(), "--export", png.to_str().unwrap()])
         .stdin(Stdio::piped())
@@ -61,7 +61,7 @@ fn script_from_stdin_with_references_saves_and_exports() {
 }
 
 /// `--export` wrote a PNG of the page under every name it did not know: `out.html`, `out.txt` and
-/// `OUT.PDF` were page images, and so was `out.pilotdesign` from `script` (#432).
+/// `OUT.PDF` were page images, and so was `out.designcraft` from `script` (#432).
 #[test]
 fn export_writes_the_file_type_its_extension_names() {
     let frame = r#"{"rect": [72, 72, 400, 200], "content": "text", "text": "Hello"}"#;
@@ -73,7 +73,7 @@ fn export_writes_the_file_type_its_extension_names() {
         ("A.JPEG", b"\xFF\xD8"),
         ("a.pdf", b"%PDF"),
         ("A.PDF", b"%PDF"),
-        ("a.pilotdesign", b"PK"),
+        ("a.designcraft", b"PK"),
         ("a.idml", b"PK"),
         ("a.epub", b"PK"),
         ("a.html", b"<!DOCTYPE html>"),
@@ -108,7 +108,7 @@ fn export_writes_the_file_type_its_extension_names() {
 fn export_to_an_unknown_file_type_is_an_error() {
     let dir = std::env::temp_dir().join(format!("dc-cli-unknown-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let (png, doc, unknown) = (dir.join("a.png"), dir.join("a.pilotdesign"), dir.join("a.xyz"));
+    let (png, doc, unknown) = (dir.join("a.png"), dir.join("a.designcraft"), dir.join("a.xyz"));
     let (png, doc, unknown) = (png.to_str().unwrap(), doc.to_str().unwrap(), unknown.to_str().unwrap());
     for args in [["run", "--sample", "--export", png, "--export", unknown], ["script", "-", "--save", doc, "--export", unknown]] {
         let out = cli().args(args).output().unwrap();
@@ -149,7 +149,7 @@ fn script_export_prints_the_export_warnings_as_run_does() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// With `--connect` the exports happen in the running app. `--export copy.pilotdesign` saves a
+/// With `--connect` the exports happen in the running app. `--export copy.designcraft` saves a
 /// copy there: Save As would make the copy the file the open document saves to from then on.
 #[test]
 fn script_export_of_the_document_in_the_running_app_saves_a_copy() {
@@ -168,9 +168,9 @@ fn script_export_of_the_document_in_the_running_app_saves_a_copy() {
         }
         asked
     });
-    let out = cli().args(["script", "-", "--connect", &port, "--export", "copy.pilotdesign"]).output().unwrap();
+    let out = cli().args(["script", "-", "--connect", &port, "--export", "copy.designcraft"]).output().unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
-    assert_eq!(app.join().unwrap(), [(serde_json::json!("file.saveACopy"), serde_json::json!("copy.pilotdesign"))]);
+    assert_eq!(app.join().unwrap(), [(serde_json::json!("file.saveACopy"), serde_json::json!("copy.designcraft"))]);
 }
 
 #[test]
@@ -196,7 +196,7 @@ fn keep_going_reports_the_first_failure_and_does_not_write_outputs() {
     }
     let root = std::env::temp_dir();
     let name = format!("dc-cli-keep-going-{}", std::process::id());
-    let paths = [root.join(format!("{name}.pilotdesign")), root.join(format!("{name}.png"))];
+    let paths = [root.join(format!("{name}.designcraft")), root.join(format!("{name}.png"))];
     assert!(paths.iter().all(|path| !path.exists()));
     let outputs = Outputs(paths);
 
@@ -432,7 +432,7 @@ fn text(reply: &serde_json::Value) -> &str {
     reply["result"]["content"][0]["text"].as_str().unwrap()
 }
 
-/// A `.pilotdesign` file with one page, made with the CLI itself.
+/// A `.designcraft` file with one page, made with the CLI itself.
 fn make_document(path: &std::path::Path) {
     let out = cli().args(["run", "--cmd", "file.new={}", "--cmd"]).arg(format!("file.save={}", serde_json::json!({"path": path}))).output().unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
@@ -469,18 +469,18 @@ fn mcp_automation_roots_confine_the_server() {
     let (work, elsewhere) = (base.join("work"), base.join("elsewhere"));
     std::fs::create_dir_all(&work).unwrap();
     std::fs::create_dir_all(&elsewhere).unwrap();
-    make_document(&work.join("in.pilotdesign"));
-    make_document(&elsewhere.join("secret.pilotdesign"));
+    make_document(&work.join("in.designcraft"));
+    make_document(&elsewhere.join("secret.designcraft"));
     let work_s = work.to_str().unwrap();
-    let secret = elsewhere.join("secret.pilotdesign").to_str().unwrap().to_string();
+    let secret = elsewhere.join("secret.designcraft").to_str().unwrap().to_string();
 
     // Both spellings of the flags; inside works, outside is refused with a readable message.
     let read_flag = format!("--automation-read-root={work_s}");
     let calls = [
-        ("open_document", serde_json::json!({"path": work.join("in.pilotdesign").to_str().unwrap()})),
+        ("open_document", serde_json::json!({"path": work.join("in.designcraft").to_str().unwrap()})),
         ("open_document", serde_json::json!({"path": secret})),
-        ("save_document", serde_json::json!({"path": work.join("saved.pilotdesign").to_str().unwrap()})),
-        ("save_document", serde_json::json!({"path": elsewhere.join("saved.pilotdesign").to_str().unwrap()})),
+        ("save_document", serde_json::json!({"path": work.join("saved.designcraft").to_str().unwrap()})),
+        ("save_document", serde_json::json!({"path": elsewhere.join("saved.designcraft").to_str().unwrap()})),
         ("export_png", serde_json::json!({"path": elsewhere.join("page.png").to_str().unwrap()})),
         ("render_page", serde_json::json!({"path": elsewhere.join("render.png").to_str().unwrap()})),
     ];
@@ -491,12 +491,12 @@ fn mcp_automation_roots_confine_the_server() {
     assert_eq!(replies[1]["result"]["isError"], true);
     assert!(text(&replies[1]).contains("outside the read root"), "{}", text(&replies[1]));
     assert_eq!(replies[2]["result"]["isError"], false, "{}", replies[2]);
-    assert!(work.join("saved.pilotdesign").exists());
+    assert!(work.join("saved.designcraft").exists());
     for reply in &replies[3..] {
         assert_eq!(reply["result"]["isError"], true, "{reply}");
         assert!(text(reply).contains("outside the write root"), "{}", text(reply));
     }
-    for name in ["saved.pilotdesign", "page.png", "render.png"] {
+    for name in ["saved.designcraft", "page.png", "render.png"] {
         assert!(!elsewhere.join(name).exists(), "{name} was written outside the write root");
     }
 
@@ -530,7 +530,7 @@ fn mcp_automation_roots_take_several_folders() {
     // `\\?\` prefix that `canonicalize` adds on Windows: the server shows the roots without it, and
     // Windows does not resolve `..` in a path that has it.
     let base = without_verbatim_prefix(std::fs::canonicalize(base).unwrap());
-    for f in ["in/a.pilotdesign", "shared/b.pilotdesign", "outside/secret.pilotdesign", "parent.pilotdesign", "in2/c.pilotdesign"] {
+    for f in ["in/a.designcraft", "shared/b.designcraft", "outside/secret.designcraft", "parent.designcraft", "in2/c.designcraft"] {
         make_document(&base.join(f));
     }
     // Windows' canonical `\\?\` form is not a prefix under which `..` is a path component:
@@ -552,22 +552,22 @@ fn mcp_automation_roots_take_several_folders() {
     let sep = std::path::MAIN_SEPARATOR;
     let up = |root: &str, rest: &str| format!("{}{sep}..{sep}{rest}", plain(&base.join(root)));
     let calls = [
-        ("open_document", serde_json::json!({"path": p("in/a.pilotdesign")})),
-        ("open_document", serde_json::json!({"path": p("shared/b.pilotdesign")})),
+        ("open_document", serde_json::json!({"path": p("in/a.designcraft")})),
+        ("open_document", serde_json::json!({"path": p("shared/b.designcraft")})),
         // The roots' common parent is not a root.
-        ("open_document", serde_json::json!({"path": p("parent.pilotdesign")})),
-        ("open_document", serde_json::json!({"path": up("shared", &format!("outside{sep}secret.pilotdesign"))})),
+        ("open_document", serde_json::json!({"path": p("parent.designcraft")})),
+        ("open_document", serde_json::json!({"path": up("shared", &format!("outside{sep}secret.designcraft"))})),
         // `in2` only starts like `in`.
-        ("open_document", serde_json::json!({"path": p("in2/c.pilotdesign")})),
+        ("open_document", serde_json::json!({"path": p("in2/c.designcraft")})),
         // `..` from one read root into another stays inside.
-        ("open_document", serde_json::json!({"path": up("shared", &format!("in{sep}a.pilotdesign"))})),
-        ("save_document", serde_json::json!({"path": p("out/x.pilotdesign")})),
-        ("save_document", serde_json::json!({"path": p("scratch/y.pilotdesign")})),
-        ("save_document", serde_json::json!({"path": p("z.pilotdesign")})),
-        ("save_document", serde_json::json!({"path": p("scratch2/z.pilotdesign")})),
+        ("open_document", serde_json::json!({"path": up("shared", &format!("in{sep}a.designcraft"))})),
+        ("save_document", serde_json::json!({"path": p("out/x.designcraft")})),
+        ("save_document", serde_json::json!({"path": p("scratch/y.designcraft")})),
+        ("save_document", serde_json::json!({"path": p("z.designcraft")})),
+        ("save_document", serde_json::json!({"path": p("scratch2/z.designcraft")})),
         // Read and write stay separate: a read root is not a write root, nor the other way round.
-        ("save_document", serde_json::json!({"path": p("shared/w.pilotdesign")})),
-        ("open_document", serde_json::json!({"path": p("out/x.pilotdesign")})),
+        ("save_document", serde_json::json!({"path": p("shared/w.designcraft")})),
+        ("open_document", serde_json::json!({"path": p("out/x.designcraft")})),
         ("export_png", serde_json::json!({"path": up("scratch", &format!("outside{sep}p.png"))})),
     ];
     let read2 = format!("--automation-read-root={}", p("shared"));
@@ -587,24 +587,24 @@ fn mcp_automation_roots_take_several_folders() {
     for (i, kind) in [(2, "read"), (3, "read"), (4, "read"), (8, "write"), (9, "write"), (10, "write"), (11, "read"), (12, "write")] {
         assert!(text(&replies[i]).contains(&format!("outside the {kind} roots ")), "{i}: {}", text(&replies[i]));
     }
-    assert!(base.join("out/x.pilotdesign").is_file() && base.join("scratch/y.pilotdesign").is_file());
-    for f in ["z.pilotdesign", "scratch2/z.pilotdesign", "shared/w.pilotdesign", "outside/p.png"] {
+    assert!(base.join("out/x.designcraft").is_file() && base.join("scratch/y.designcraft").is_file());
+    for f in ["z.designcraft", "scratch2/z.designcraft", "shared/w.designcraft", "outside/p.png"] {
         assert!(!base.join(f).exists(), "{f} was written outside the write roots");
     }
 
     // A link in one root that leads out of all of them is outside, for reading and for writing.
     #[cfg(unix)]
     {
-        std::os::unix::fs::symlink(base.join("outside/secret.pilotdesign"), base.join("shared/leak.pilotdesign")).unwrap();
+        std::os::unix::fs::symlink(base.join("outside/secret.designcraft"), base.join("shared/leak.designcraft")).unwrap();
         std::os::unix::fs::symlink(base.join("outside"), base.join("scratch/away")).unwrap();
         let calls = [
-            ("open_document", serde_json::json!({"path": p("shared/leak.pilotdesign")})),
-            ("save_document", serde_json::json!({"path": p("scratch/away/x.pilotdesign")})),
+            ("open_document", serde_json::json!({"path": p("shared/leak.designcraft")})),
+            ("save_document", serde_json::json!({"path": p("scratch/away/x.designcraft")})),
         ];
         let (_, _, replies) = mcp_session(&args, &calls);
         assert!(text(&replies[0]).contains("outside the read roots"), "{}", text(&replies[0]));
         assert!(text(&replies[1]).contains("outside the write roots"), "{}", text(&replies[1]));
-        assert!(!base.join("outside/x.pilotdesign").exists());
+        assert!(!base.join("outside/x.designcraft").exists());
     }
     let _ = std::fs::remove_dir_all(base);
 }
@@ -656,14 +656,14 @@ fn png_size(png: &[u8]) -> (u32, u32) {
     (be(16), be(20))
 }
 
-/// Linux file managers (Dolphin, Nautilus, Thunar) draw a `.pilotdesign` file's icon through the
+/// Linux file managers (Dolphin, Nautilus, Thunar) draw a `.designcraft` file's icon through the
 /// freedesktop thumbnailer, which runs `pilotdesign-cli thumbnail %i %o %s` (#1782). The picture is
 /// the first-page preview the file already holds, fitted to the size asked for and never enlarged.
 #[test]
 fn thumbnail_writes_the_saved_preview_fitted_to_the_size() {
     let dir = std::env::temp_dir().join(format!("dc-cli-thumb-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let doc = dir.join("a.pilotdesign");
+    let doc = dir.join("a.designcraft");
     make_document(&doc);
     let preview = pilotdesign_format::read_preview(std::fs::File::open(&doc).unwrap()).unwrap();
     let (pw, ph) = png_size(&preview);
@@ -691,12 +691,12 @@ fn thumbnail_writes_the_saved_preview_fitted_to_the_size() {
 fn thumbnail_of_a_file_without_a_preview_fails_and_writes_nothing() {
     let dir = std::env::temp_dir().join(format!("dc-cli-thumb-none-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let with = dir.join("with.pilotdesign");
+    let with = dir.join("with.designcraft");
     make_document(&with);
     let doc = pilotdesign_format::load(&std::fs::read(&with).unwrap()).unwrap();
-    let without = dir.join("without.pilotdesign");
+    let without = dir.join("without.designcraft");
     std::fs::write(&without, pilotdesign_format::save(&doc).unwrap()).unwrap();
-    let text = dir.join("notes.pilotdesign");
+    let text = dir.join("notes.designcraft");
     std::fs::write(&text, "not a document").unwrap();
     for input in [&without, &text] {
         let png = dir.join("out.png");
@@ -709,20 +709,20 @@ fn thumbnail_of_a_file_without_a_preview_fails_and_writes_nothing() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// `thumbnail a.pilotdesign a.pilotdesign` would replace the document with a PNG. An output that
+/// `thumbnail a.designcraft a.designcraft` would replace the document with a PNG. An output that
 /// names the input, by the same path, through a symlink or (on Unix) as a hard link, is refused
 /// before anything is read or written, and the document keeps its bytes.
 #[test]
 fn thumbnail_refuses_an_output_that_names_the_input() {
     let dir = std::env::temp_dir().join(format!("dc-cli-thumb-self-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let doc = dir.join("a.pilotdesign");
+    let doc = dir.join("a.designcraft");
     make_document(&doc);
     let saved = std::fs::read(&doc).unwrap();
     #[cfg(unix)]
-    let mut outs = vec![doc.clone(), dir.join(".").join("a.pilotdesign")];
+    let mut outs = vec![doc.clone(), dir.join(".").join("a.designcraft")];
     #[cfg(not(unix))]
-    let outs = vec![doc.clone(), dir.join(".").join("a.pilotdesign")];
+    let outs = vec![doc.clone(), dir.join(".").join("a.designcraft")];
     #[cfg(unix)]
     {
         let link = dir.join("link.png");
@@ -748,7 +748,7 @@ fn thumbnail_refuses_an_output_that_names_the_input() {
 fn thumbnail_replaces_another_existing_file() {
     let dir = std::env::temp_dir().join(format!("dc-cli-thumb-other-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let doc = dir.join("a.pilotdesign");
+    let doc = dir.join("a.designcraft");
     make_document(&doc);
     let png = dir.join("old.png");
     std::fs::write(&png, b"an older thumbnail").unwrap();
@@ -837,7 +837,7 @@ fn an_argument_that_is_not_utf8_is_an_error_not_a_panic() {
     use std::ffi::OsStr;
     use std::os::unix::ffi::OsStrExt;
 
-    let out = cli().arg("info").arg(OsStr::from_bytes(b"/tmp/caf\xe9.pilotdesign")).output().unwrap();
+    let out = cli().arg("info").arg(OsStr::from_bytes(b"/tmp/caf\xe9.designcraft")).output().unwrap();
     let err = String::from_utf8_lossy(&out.stderr);
     assert_eq!(out.status.code(), Some(1), "an error, not a panic (101): {err:?}");
     assert!(err.contains("not valid UTF-8"), "{err:?}");

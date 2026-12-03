@@ -847,7 +847,7 @@ mod tests {
         // Options opened on B, B reverted: the reverted document keeps its style.
         {
             let dir = tempfile::tempdir().unwrap();
-            app.run("file.saveAs", json!({"path": dir.path().join("revert.pilotdesign")})).unwrap();
+            app.run("file.saveAs", json!({"path": dir.path().join("revert.designcraft")})).unwrap();
             app.run("frame.create", json!({"rect": [72, 72, 144, 144], "content": "graphic"})).unwrap();
             edit(&mut app);
             app.run("file.revert", json!({})).unwrap();
@@ -1328,7 +1328,7 @@ mod tests {
             w.footer("Cancel");
             w.app.session.set_active(0);
             let dir = tempfile::tempdir().unwrap();
-            w.app.run("file.saveAs", json!({"path": dir.path().join("object-style-identity.pilotdesign")})).unwrap();
+            w.app.run("file.saveAs", json!({"path": dir.path().join("object-style-identity.designcraft")})).unwrap();
             // Real Revert requires a saved dirty document; dialog drafts do not dirty it.
             w.app.run("frame.create", json!({"rect": [500, 72, 600, 172], "content": "graphic"})).unwrap();
             assert!(w.app.session.active().unwrap().is_dirty());

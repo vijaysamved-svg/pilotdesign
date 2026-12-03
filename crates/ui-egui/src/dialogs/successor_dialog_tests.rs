@@ -711,7 +711,7 @@ fn preferences_form_save_format_can_switch_back_from_idml() {
     let mut h = kit::harness_sized(app, vec2(1000.0, 700.0));
     assert_eq!(kit::draft(&h).s("saveFormat"), "idml");
     for (caption, format) in
-        [("PilotDesign (.pilotdesign)", "pilotdesign"), ("InDesign Markup (.idml)", "idml"), ("PilotDesign (.pilotdesign)", "pilotdesign")]
+        [("PilotDesign (.designcraft)", "designcraft"), ("InDesign Markup (.idml)", "idml"), ("PilotDesign (.designcraft)", "designcraft")]
     {
         kit::pick(&mut h, "Save documents as:", caption);
         assert_eq!(kit::draft(&h).s("saveFormat"), format);
@@ -720,7 +720,7 @@ fn preferences_form_save_format_can_switch_back_from_idml() {
     assert_eq!(h.state().session.prefs.save_format, pilotdesign_engine::SaveFormat::Pilotdesign);
     open_files(h.state_mut());
     kit::steps(&mut h, 3);
-    assert_eq!(kit::draft(&h).s("saveFormat"), "pilotdesign");
+    assert_eq!(kit::draft(&h).s("saveFormat"), "designcraft");
 }
 
 /// Successor of `dialog_title_and_actions_fit_scaled_viewports`: Preferences and New Document keep their title and their two

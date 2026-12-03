@@ -267,7 +267,7 @@ fn app_icon() -> Option<egui::IconData> {
     let png: &[u8] = if pilotdesign_ui_egui::channel::is_nightly() {
         include_bytes!("../../../assets/app-icon/pilotdesign-nightly.png")
     } else {
-        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.deskpilot.pilotdesign.png")
+        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.deskpilot.designcraft.png")
     };
     eframe::icon_data::from_png_bytes(png).map_err(|e| log::warn!("app icon: {e}")).ok()
 }
@@ -825,7 +825,7 @@ mod exit_recovery_tests {
         );
         assert!(std::sync::Arc::ptr_eq(&current.doc, &doc));
         assert!(current.is_dirty());
-        let recovered = pilotdesign_engine::cmd::from_bytes(&std::fs::read(dir.join(format!("{uid}.pilotdesign"))).unwrap()).unwrap();
+        let recovered = pilotdesign_engine::cmd::from_bytes(&std::fs::read(dir.join(format!("{uid}.designcraft"))).unwrap()).unwrap();
         assert_eq!(serde_json::to_value(&recovered).unwrap(), serde_json::to_value(doc.as_ref()).unwrap());
         std::fs::remove_dir_all(dir).unwrap();
     }
@@ -835,7 +835,7 @@ mod exit_recovery_tests {
         let (mut app, dir) = dirty_app("clean");
         let uid = app.session.active().unwrap().uid;
         app.run("file.recovery.save", json!({})).unwrap();
-        let entry = dir.join(format!("{uid}.pilotdesign"));
+        let entry = dir.join(format!("{uid}.designcraft"));
         assert!(entry.exists());
         app.run("edit.undo", json!({})).unwrap();
         assert!(!app.session.active().unwrap().is_dirty());
@@ -895,7 +895,7 @@ mod exit_recovery_tests {
             preserve_documents_on_exit(&mut app).unwrap();
             if case == "complete" {
                 assert!(app.session.documents().is_empty());
-                assert!(!dir.join(format!("{first_uid}.pilotdesign")).exists(), "accepted Don't Save must not be recovered");
+                assert!(!dir.join(format!("{first_uid}.designcraft")).exists(), "accepted Don't Save must not be recovered");
             } else {
                 assert_eq!(app.session.documents().len(), before.len(), "{case}");
                 assert_eq!(app.session.active().unwrap().uid, active, "{case}");
@@ -906,7 +906,7 @@ mod exit_recovery_tests {
                         "{case}"
                     );
                     assert!(std::sync::Arc::ptr_eq(&d.doc, &doc), "{case}");
-                    let recovered = pilotdesign_engine::cmd::from_bytes(&std::fs::read(dir.join(format!("{uid}.pilotdesign"))).unwrap()).unwrap();
+                    let recovered = pilotdesign_engine::cmd::from_bytes(&std::fs::read(dir.join(format!("{uid}.designcraft"))).unwrap()).unwrap();
                     assert_eq!(serde_json::to_value(&recovered).unwrap(), serde_json::to_value(doc.as_ref()).unwrap(), "{case}");
                 }
             }

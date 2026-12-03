@@ -2,7 +2,7 @@
 use super::FAIL_TO_BYTES;
 use super::{Document, EngineError, Result};
 
-/// The document as `.pilotdesign` bytes, or an error when it can't be written; never an empty file.
+/// The document as `.designcraft` bytes, or an error when it can't be written; never an empty file.
 pub fn to_bytes(d: &Document) -> Result<Vec<u8>> {
     save_bytes(d, None)
 }
@@ -16,7 +16,7 @@ fn save_bytes(d: &Document, preview: Option<&[u8]>) -> Result<Vec<u8>> {
     pilotdesign_format::save_with_preview(d, preview).map_err(|e| EngineError::Other(format!("could not write the document: {e}")))
 }
 
-/// `path` ending in `.pilotdesign`: the extension is added when it is missing or another one, so
+/// `path` ending in `.designcraft`: the extension is added when it is missing or another one, so
 /// the file opens from the file manager. A path without a file name is left for the write to fail.
 pub fn with_document_extension(path: &str) -> String {
     let p = std::path::Path::new(path);
@@ -27,9 +27,9 @@ pub fn with_document_extension(path: &str) -> String {
     format!("{path}.{}", pilotdesign_format::EXTENSION)
 }
 
-/// `name` without a trailing `.pilotdesign` (any case): the title of a document opened from bytes
+/// `name` without a trailing `.designcraft` (any case): the title of a document opened from bytes
 /// under its file name. Save, Save As and the File Name variable add the extension back, so a title
-/// that kept it would name the file `Brochure.pilotdesign.pilotdesign`. A bare `.pilotdesign` stays.
+/// that kept it would name the file `Brochure.designcraft.designcraft`. A bare `.designcraft` stays.
 pub(super) fn without_native_extension(name: &str) -> &str {
     match name.rsplit_once('.') {
         Some((stem, ext)) if !stem.is_empty() && craft_file_formats::from_extension(ext) == Some(craft_file_formats::Format::DesignCraft) => stem,
@@ -37,7 +37,7 @@ pub(super) fn without_native_extension(name: &str) -> &str {
     }
 }
 
-/// The document title for a saved file at `path`: its file name without a trailing `.pilotdesign`
+/// The document title for a saved file at `path`: its file name without a trailing `.designcraft`
 /// or `.idml` extension (any case). `None` when `path` has no file name.
 pub(super) fn title_from_path(path: &std::path::Path) -> Option<String> {
     let name = path.file_name()?.to_string_lossy();
@@ -116,7 +116,7 @@ pub fn bytes_for_path(d: &Document, path: &str, cache: &crate::Cache, allow_loss
 }
 
 /// The path a save writes to: a `.idml` name as given (written as IDML, see [`bytes_for_path`]),
-/// any other with the `.pilotdesign` extension added when it lacks it
+/// any other with the `.designcraft` extension added when it lacks it
 /// ([`with_document_extension`]).
 pub fn with_save_extension(path: &str) -> String {
     match crate::SaveFormat::of_path(path) {
@@ -129,7 +129,7 @@ pub fn from_bytes(b: &[u8]) -> Result<Document> {
     load_bytes(b).map(|(d, _)| d)
 }
 
-/// Read `.pilotdesign` bytes and repair what a hand-edited file can get wrong without failing the
+/// Read `.designcraft` bytes and repair what a hand-edited file can get wrong without failing the
 /// open, with a warning for each repair.
 pub(super) fn load_bytes(b: &[u8]) -> Result<(Document, Vec<String>)> {
     let mut d = pilotdesign_format::load(b).map_err(|e| EngineError::Other(e.to_string()))?;
@@ -171,9 +171,9 @@ mod extension_tests {
 
     #[test]
     fn the_document_extension_is_added_when_missing_or_different() {
-        assert_eq!(with_document_extension("/a/Brochure"), "/a/Brochure.pilotdesign");
-        assert_eq!(with_document_extension("/a/Brochure.idml"), "/a/Brochure.idml.pilotdesign");
-        assert_eq!(with_document_extension("/a/v1.2 Brochure"), "/a/v1.2 Brochure.pilotdesign");
+        assert_eq!(with_document_extension("/a/Brochure"), "/a/Brochure.designcraft");
+        assert_eq!(with_document_extension("/a/Brochure.idml"), "/a/Brochure.idml.designcraft");
+        assert_eq!(with_document_extension("/a/v1.2 Brochure"), "/a/v1.2 Brochure.designcraft");
         assert_eq!(with_document_extension("/a/Brochure.PilotDesign"), "/a/Brochure.PilotDesign");
         assert_eq!(with_document_extension("/a/.."), "/a/..");
     }
@@ -187,13 +187,13 @@ mod extension_tests {
         s.execute("file.new", &json!({})).unwrap();
 
         let bare = dir.join("Brochure");
-        let written = dir.join("Brochure.pilotdesign");
+        let written = dir.join("Brochure.designcraft");
         let r = s.execute("file.saveAs", &json!({"path": bare.to_string_lossy()})).unwrap();
         assert_eq!(r["path"], json!(written.to_string_lossy()), "{r}");
         assert!(written.is_file() && !bare.exists());
         assert_eq!(s.doc().unwrap().path.as_deref(), written.to_str());
         let r = s.execute("file.saveACopy", &json!({"path": dir.join("Copy").to_string_lossy()})).unwrap();
-        assert_eq!(r["path"], json!(dir.join("Copy.pilotdesign").to_string_lossy()), "{r}");
+        assert_eq!(r["path"], json!(dir.join("Copy.designcraft").to_string_lossy()), "{r}");
 
         // A native file without the extension opens, and Save writes back to that same file.
         std::fs::rename(&written, &bare).unwrap();

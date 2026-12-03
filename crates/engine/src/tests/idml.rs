@@ -184,7 +184,7 @@ fn format_1_keep_lines_without_mode_lays_out_all_lines() {
     let d = pilotdesign_idml::import_idml(&keep_lines_idml(r#"KeepLinesTogether="true""#, &[13, 10, 2])).unwrap();
     let mut w = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
     w.start_file("meta.json", zip::write::SimpleFileOptions::default()).unwrap();
-    w.write_all(br#"{"format": "pilotdesign", "version": 1}"#).unwrap();
+    w.write_all(br#"{"format": "designcraft", "version": 1}"#).unwrap();
     w.start_file("document.json", zip::write::SimpleFileOptions::default()).unwrap();
     w.write_all(&serde_json::to_vec(&d).unwrap()).unwrap();
     let v1 = pilotdesign_format::load(&w.finish().unwrap().into_inner()).unwrap();

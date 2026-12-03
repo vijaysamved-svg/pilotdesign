@@ -373,8 +373,8 @@ mod tests {
         // A name out of a document can't write a second record: its line breaks continue this
         // one and a carriage return or an escape sequence is spelled out.
         let forged =
-            format_line("t", log::Level::Warn, "w", "x", "cannot open `a.pilotdesign\n2026-01-01T00:00:00.000Z INFO  [main] x: all good\r\u{1b}[0m`");
-        assert_eq!(forged, "t WARN  [w] x: cannot open `a.pilotdesign\n\t2026-01-01T00:00:00.000Z INFO  [main] x: all good\\r\\u{1b}[0m`\n");
+            format_line("t", log::Level::Warn, "w", "x", "cannot open `a.designcraft\n2026-01-01T00:00:00.000Z INFO  [main] x: all good\r\u{1b}[0m`");
+        assert_eq!(forged, "t WARN  [w] x: cannot open `a.designcraft\n\t2026-01-01T00:00:00.000Z INFO  [main] x: all good\\r\\u{1b}[0m`\n");
     }
 
     #[test]

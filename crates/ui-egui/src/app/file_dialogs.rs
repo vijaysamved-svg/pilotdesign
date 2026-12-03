@@ -448,7 +448,7 @@ fn open_filters(purpose: &str) -> &'static [OpenFilter] {
                     "md",
                     "xlsx",
                     "idml",
-                    "pilotdesign",
+                    "designcraft",
                     "mp4",
                     "m4v",
                     "mov",
@@ -464,8 +464,8 @@ fn open_filters(purpose: &str) -> &'static [OpenFilter] {
             OpenFilter { name: "Video and sound", extensions: &["mp4", "m4v", "mov", "webm", "mp3", "m4a", "wav", "ogg"] },
         ],
         _ => &[
-            OpenFilter { name: "PilotDesign, IDML or InDesign", extensions: &["pilotdesign", "idml", "indd", "indt"] },
-            OpenFilter { name: "PilotDesign", extensions: &["pilotdesign"] },
+            OpenFilter { name: "PilotDesign, IDML or InDesign", extensions: &["designcraft", "idml", "indd", "indt"] },
+            OpenFilter { name: "PilotDesign", extensions: &["designcraft"] },
             OpenFilter { name: "InDesign Markup (IDML)", extensions: &["idml"] },
             OpenFilter { name: "InDesign document or template (INDD, INDT)", extensions: &["indd", "indt"] },
             // Files saved without an extension; `file.open` tells the formats apart by content.
@@ -479,7 +479,7 @@ fn open_filters(purpose: &str) -> &'static [OpenFilter] {
 #[cfg(not(target_arch = "wasm32"))]
 const ALL_FILES: &str = if cfg!(target_os = "macos") { "public.data" } else { "*" };
 
-/// The extension of the file name a save dialog suggests (`Brochure.pilotdesign`), if it has one.
+/// The extension of the file name a save dialog suggests (`Brochure.designcraft`), if it has one.
 /// The dialog filters on it, so the macOS and Windows dialogs add it to a name typed without it.
 #[cfg(not(target_arch = "wasm32"))]
 fn suggested_extension(name: &str) -> Option<&str> {
@@ -487,13 +487,13 @@ fn suggested_extension(name: &str) -> Option<&str> {
 }
 
 /// The file a save dialog's answer writes: `picked` with the suggested extension added when it has
-/// none (Linux dialogs don't add it). A document keeps a typed `.idml` or `.pilotdesign` (its
+/// none (Linux dialogs don't add it). A document keeps a typed `.idml` or `.designcraft` (its
 /// extension decides the format `file.save` writes) and otherwise gets the suggested one, so
 /// "Issue 3.1" saves as "Issue 3.1.idml" with IDML chosen (Preferences › Save documents as).
 #[cfg(not(target_arch = "wasm32"))]
 fn picked_save_path(picked: std::path::PathBuf, ext: Option<&str>) -> std::path::PathBuf {
     let Some(ext) = ext else { return picked };
-    if ext.eq_ignore_ascii_case("pilotdesign") || ext.eq_ignore_ascii_case("idml") {
+    if ext.eq_ignore_ascii_case("designcraft") || ext.eq_ignore_ascii_case("idml") {
         if picked.file_name().is_none() {
             return picked;
         }
@@ -584,7 +584,7 @@ mod tests {
         for ext in ["png", "jpg", "tif", "psd", "svg", "pdf", "ai", "eps"] {
             assert!(exts.contains(&ext), "{ext} is missing from the relink dialog: {exts:?}");
         }
-        assert!(!exts.contains(&"pilotdesign") && !exts.contains(&"idml"));
+        assert!(!exts.contains(&"designcraft") && !exts.contains(&"idml"));
     }
 
     #[test]
@@ -593,12 +593,12 @@ mod tests {
         for ext in ["csv", "tsv", "tab", "txt", "xlsx"] {
             assert!(exts.contains(&ext), "{ext} is missing from the dataMerge dialog: {exts:?}");
         }
-        assert!(!exts.iter().any(|ext| *ext == "pilotdesign" || *ext == "idml"), "dataMerge must not fall through to the document filters: {exts:?}");
+        assert!(!exts.iter().any(|ext| *ext == "designcraft" || *ext == "idml"), "dataMerge must not fall through to the document filters: {exts:?}");
         let place = open_filters("place");
         assert!(place.len() > 1, "the place dialog keeps a filter for each kind of file");
         assert!(place.iter().any(|filter| filter.extensions.contains(&"png")));
         let documents = open_filters("");
-        for ext in ["pilotdesign", "idml", "indd", "indt"] {
+        for ext in ["designcraft", "idml", "indd", "indt"] {
             assert!(documents.first().is_some_and(|filter| filter.extensions.contains(&ext)), "{ext} is missing from the first Open filter");
         }
         assert!(documents.last().is_some_and(|filter| filter.extensions == [ALL_FILES]), "files without an extension can be picked");
@@ -607,9 +607,9 @@ mod tests {
     #[test]
     fn save_dialog_answers_get_the_suggested_extension() {
         let save = |picked: &str, name: &str| picked_save_path(PathBuf::from(picked), suggested_extension(name));
-        assert_eq!(save("/d/Brochure", "Untitled.pilotdesign"), PathBuf::from("/d/Brochure.pilotdesign"));
-        assert_eq!(save("/d/Brochure.idml", "Untitled.pilotdesign"), PathBuf::from("/d/Brochure.idml"), "a typed .idml is written as IDML");
-        assert_eq!(save("/d/Brochure.pilotdesign", "Untitled.pilotdesign"), PathBuf::from("/d/Brochure.pilotdesign"));
+        assert_eq!(save("/d/Brochure", "Untitled.designcraft"), PathBuf::from("/d/Brochure.designcraft"));
+        assert_eq!(save("/d/Brochure.idml", "Untitled.designcraft"), PathBuf::from("/d/Brochure.idml"), "a typed .idml is written as IDML");
+        assert_eq!(save("/d/Brochure.designcraft", "Untitled.designcraft"), PathBuf::from("/d/Brochure.designcraft"));
         assert_eq!(save("/d/Brochure", "Untitled.pdf"), PathBuf::from("/d/Brochure.pdf"));
         assert_eq!(save("/d/Brochure.txt", "Untitled.rtf"), PathBuf::from("/d/Brochure.txt"), "another export format is kept");
         assert_eq!(save("/d/Package", "Untitled 1.2 Folder"), PathBuf::from("/d/Package"), "a folder has no extension");
@@ -649,7 +649,7 @@ mod tests {
     #[test]
     fn an_answer_waits_for_a_dialog_opened_after_the_asking() {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("Held.pilotdesign");
+        let path = dir.path().join("Held.designcraft");
         let mut source = crate::DesignApp::new(pilotdesign_engine::Session::new(), crate::Services::default());
         source.run("file.new", serde_json::json!({})).unwrap();
         source.run("file.saveAs", serde_json::json!({"path": path.to_string_lossy()})).unwrap();
@@ -672,7 +672,7 @@ mod tests {
     #[test]
     fn save_as_without_a_path_saves_where_the_save_panel_answers() {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("Saved.pilotdesign");
+        let path = dir.path().join("Saved.designcraft");
         let mut app = crate::DesignApp::new(pilotdesign_engine::Session::new(), crate::Services::default());
         app.answer_dialogs(answer_with(Some(path.to_string_lossy().to_string())));
         app.run("file.new", serde_json::json!({})).unwrap();
@@ -690,7 +690,7 @@ mod tests {
     fn a_save_panel_path_that_is_not_unicode_writes_nothing() {
         use std::os::unix::ffi::OsStrExt;
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join(std::ffi::OsStr::from_bytes(b"Sav\xffed.pilotdesign"));
+        let path = dir.path().join(std::ffi::OsStr::from_bytes(b"Sav\xffed.designcraft"));
         let mut app = crate::DesignApp::new(pilotdesign_engine::Session::new(), crate::Services::default());
         app.answer_dialogs(move |request| match request {
             craft_dialogs::Request::File(_) => craft_dialogs::Answer::Saved { path: path.clone(), filter: None },
@@ -710,7 +710,7 @@ mod tests {
     #[test]
     fn file_open_without_a_path_opens_the_chosen_document_when_the_dialog_answers() {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("Chosen.pilotdesign");
+        let path = dir.path().join("Chosen.designcraft");
         let mut source = crate::DesignApp::new(pilotdesign_engine::Session::new(), crate::Services::default());
         source.run("file.new", serde_json::json!({})).unwrap();
         source.run("file.saveAs", serde_json::json!({"path": path.to_string_lossy()})).unwrap();

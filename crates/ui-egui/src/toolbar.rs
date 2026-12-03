@@ -914,7 +914,7 @@ mod line_workflow_tests {
         // repeat) during a real second gesture changes nothing, and the ordinary release still commits that gesture.
         let (mut saved, anchor) = fixture();
         let directory = tempfile::tempdir().unwrap();
-        let path = directory.path().join("LineEscapeParity.pilotdesign");
+        let path = directory.path().join("LineEscapeParity.designcraft");
         saved.run("file.saveAs", json!({"path":path})).unwrap();
         let mut app = DesignApp::new_for_panel_tests(pilotdesign_engine::Session::new(), crate::Services::default());
         app.run("file.open", json!({"path":path})).unwrap();
@@ -966,7 +966,7 @@ mod line_workflow_tests {
         choose_line(&mut h);
         let id = draw_line(&mut h);
         let directory = tempfile::tempdir().unwrap();
-        let path = directory.path().join("LineWorkflow.pilotdesign");
+        let path = directory.path().join("LineWorkflow.designcraft");
         let history = mark(&h).2;
         h.state_mut().app.run("file.saveAs", json!({"path":path})).unwrap();
         let saved = mark(&h).0;
@@ -1091,7 +1091,7 @@ mod line_workflow_tests {
     fn installed_line_held_pointer_retires_on_real_revert_with_same_uid_and_item_ids() {
         let (mut app, anchor) = fixture();
         let directory = tempfile::tempdir().unwrap();
-        app.run("file.saveAs", json!({"path":directory.path().join("LineRevert.pilotdesign")})).unwrap();
+        app.run("file.saveAs", json!({"path":directory.path().join("LineRevert.designcraft")})).unwrap();
         app.run("transform.move", json!({"dx":7.0,"dy":9.0})).unwrap();
         let mut h = harness(app, anchor, vec2(1800.0, 1000.0));
         let uid = h.state().app.session.active().unwrap().uid;

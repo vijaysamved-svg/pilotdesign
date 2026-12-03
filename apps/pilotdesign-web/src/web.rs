@@ -7,7 +7,7 @@ use pilotdesign_engine::Session;
 use pilotdesign_ui_egui::{DesignApp, ImportRequest, ImportedFile, Inbox, Services};
 use wasm_bindgen::JsCast as _;
 
-const DOC_EXTS: &[&str] = &["pilotdesign", "idml", "indd", "indt"];
+const DOC_EXTS: &[&str] = &["designcraft", "idml", "indd", "indt"];
 const IMAGE_EXTS: &[&str] = &[
     "png",
     "jpg",
@@ -27,7 +27,7 @@ const IMAGE_EXTS: &[&str] = &[
     "md",
     "xlsx",
     "idml",
-    "pilotdesign",
+    "designcraft",
 ];
 /// Graphics a relink reads (the image and vector formats placing accepts).
 const GRAPHIC_EXTS: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "tif", "tiff", "bmp", "psd", "svg", "pdf", "ai"];

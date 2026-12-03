@@ -52,7 +52,7 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>) -> Vec<Pat
     {
         let mut roots = vec![PathBuf::from("/usr/bin/pilotdesign"), PathBuf::from("/usr/local/bin/pilotdesign"), PathBuf::from("/opt/pilotdesign")];
         if let Some(home) = abs_env(&env, "HOME") {
-            roots.push(home.join(".var/app/com.deskpilot.pilotdesign"));
+            roots.push(home.join(".var/app/com.deskpilot.designcraft"));
         }
         roots
     }
@@ -63,8 +63,8 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>) -> Vec<Pat
         if let Some(home) = abs_env(&env, "HOME") {
             let library = home.join("Library");
             roots.push(library.join("Preferences/PilotDesign.plist"));
-            roots.push(library.join("Preferences/com.deskpilot.pilotdesign.plist"));
-            roots.push(library.join("Saved Application State/com.deskpilot.pilotdesign.savedState"));
+            roots.push(library.join("Preferences/com.deskpilot.designcraft.plist"));
+            roots.push(library.join("Saved Application State/com.deskpilot.designcraft.savedState"));
             roots.push(home.join("Applications/PilotDesign.app"));
         }
         roots
@@ -116,7 +116,7 @@ mod tests {
     fn direct_nightly_launch_self_isolates_into_canonical_profile_root() {
         let s = spec();
         let expected_root = canonical_profile_root("pilotdesign").unwrap();
-        let user_args = args(&["brochure.pilotdesign", "poster.idml"]);
+        let user_args = args(&["brochure.designcraft", "poster.idml"]);
         let launch = parse_startup(BuildFlavor::NightlyV1, &s, user_args.clone(), &StartupOptions::new()).unwrap();
         assert_eq!(launch.profile, Profile::NightlyV1(expected_root));
         assert_eq!(launch.passthrough_args, user_args);
@@ -127,7 +127,7 @@ mod tests {
     fn explicit_launcher_arguments_are_parsed_without_reinterpreting_file_names() {
         let s = spec();
         let root = Path::new(absolute());
-        let user_args = args(&["--profile-root", "design with spaces.pilotdesign"]);
+        let user_args = args(&["--profile-root", "design with spaces.designcraft"]);
         let argv = launch_arguments(root, &user_args);
         let launch = parse_startup(BuildFlavor::NightlyV1, &s, argv, &StartupOptions::new()).unwrap();
         assert_eq!(launch.profile, Profile::NightlyV1(root.to_path_buf()));
@@ -137,7 +137,7 @@ mod tests {
     #[test]
     fn stable_build_keeps_normal_args_and_refuses_nightly_flags() {
         let s = spec();
-        for argv in [args(&[]), args(&["--sample", "a.idml"]), args(&["--", "--launch-profile", "file.pilotdesign"])] {
+        for argv in [args(&[]), args(&["--sample", "a.idml"]), args(&["--", "--launch-profile", "file.designcraft"])] {
             let launch = parse_startup(BuildFlavor::Stable, &s, argv.clone(), &StartupOptions::new()).unwrap();
             assert_eq!(launch.profile, Profile::Stable);
             assert_eq!(launch.passthrough_args, argv);

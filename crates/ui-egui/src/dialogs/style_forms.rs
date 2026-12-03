@@ -907,7 +907,7 @@ mod tests {
         app.ui.dialog = Some(Dialog::new(
             "loadStyles",
             json!({
-                "path": "/tmp/book.pilotdesign",
+                "path": "/tmp/book.designcraft",
                 "paragraph": [{"name": "Alpha", "on": true, "conflict": false}, {"name": "Beta", "on": true, "conflict": true}],
                 "character": [{"name": "Gamma", "on": true}],
                 "conflicts": "redefine",
@@ -919,7 +919,7 @@ mod tests {
     #[test]
     fn load_styles_toggles_styles_marks_conflicts_and_chooses_how_to_resolve_them() {
         let mut h = open(load_dialog());
-        assert!(shows(&h, "/tmp/book.pilotdesign") && shows(&h, "Differs from this document"));
+        assert!(shows(&h, "/tmp/book.designcraft") && shows(&h, "Differs from this document"));
         let on = |h: &Window, key: &str, at: usize| dialog(h).fields[key][at]["on"] != json!(false);
         click(&mut h, Role::CheckBox, "Alpha");
         assert!(!on(&h, "paragraph", 0) && on(&h, "paragraph", 1) && on(&h, "character", 0));

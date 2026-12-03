@@ -1450,7 +1450,7 @@ mod pages_footer_workflow_tests {
         pointer(&mut h, p, true);
         h.state_mut().app.run("file.new", json!({"pages":3,"facingPages":true})).unwrap();
         let dir = tempfile::tempdir().unwrap();
-        h.state_mut().app.run("file.saveAs", json!({"path":dir.path().join("Other.pilotdesign")})).unwrap();
+        h.state_mut().app.run("file.saveAs", json!({"path":dir.path().join("Other.designcraft")})).unwrap();
         crate::canvas::go_to_page(&mut h.state_mut().app, 0);
         idle(&mut h, 2);
         assert_eq!(crate::canvas::current_page(&h.state().app), Some(0));
@@ -1527,7 +1527,7 @@ mod pages_footer_workflow_tests {
             click(&mut h, "Edit page size");
             native_click(&mut h, "A4");
             let dir = tempfile::tempdir().unwrap();
-            let path = dir.path().join("صفحات & Seiten.pilotdesign");
+            let path = dir.path().join("صفحات & Seiten.designcraft");
             h.state_mut().app.run("file.saveAs", json!({"path":path})).unwrap();
             let expected = sizes(&h);
             let saved = mark(&h).0;

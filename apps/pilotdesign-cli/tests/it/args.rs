@@ -138,7 +138,7 @@ fn every_subcommand_answers_help_without_running_anything() {
         ("app", vec!["app", "--port", &dead, "document.list"]),
         ("mcp", vec!["mcp", "--connect", &dead]),
         ("perf", vec!["perf", "--pages", "1", "--runs", "1"]),
-        ("bench", vec!["bench", "no-such-document.pilotdesign"]),
+        ("bench", vec!["bench", "no-such-document.designcraft"]),
         ("validate-pdf", vec!["validate-pdf", "no-such-file.pdf"]),
         ("links", vec!["links"]),
     ];
@@ -173,7 +173,7 @@ fn an_unknown_option_is_refused_by_name() {
         vec!["script", "-", "--nope"],
         vec!["mcp", "--nope"],
         vec!["perf", "--nope"],
-        vec!["bench", "f.pilotdesign", "--nope"],
+        vec!["bench", "f.designcraft", "--nope"],
     ];
     for args in cases {
         let err = run(&args).failed(&format!("{args:?}"));
@@ -226,7 +226,7 @@ fn only_the_automation_roots_have_an_opt_equals_value_form() {
     let cases: [(&str, Vec<&str>); 3] = [
         ("--scale=2", vec!["run", "--scale=2", "--sample"]),
         ("--pages=2", vec!["perf", "--pages=2"]),
-        ("--save=out.pilotdesign", vec!["script", "-", "--save=out.pilotdesign"]),
+        ("--save=out.designcraft", vec!["script", "-", "--save=out.designcraft"]),
     ];
     for (token, args) in cases {
         let err = run(&args).failed(&format!("{args:?}"));

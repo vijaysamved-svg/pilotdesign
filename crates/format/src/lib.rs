@@ -19,7 +19,7 @@ pub use craft_designcraft_format::{
 #[cfg(test)]
 mod tests;
 
-/// Serialize a PilotDesign document to `.pilotdesign` bytes.
+/// Serialize a PilotDesign document to `.designcraft` bytes.
 pub fn save(doc: &Document) -> Result<Vec<u8>, FormatError> {
     save_with_preview(doc, None)
 }
@@ -85,7 +85,7 @@ fn required_version(doc: &Document) -> u32 {
     craft_designcraft_format::required_version(&value, &assets)
 }
 
-/// Read `.pilotdesign` bytes (ZIP, or legacy single JSON).
+/// Read `.designcraft` bytes (ZIP, or legacy single JSON).
 pub fn load(bytes: &[u8]) -> Result<Document, FormatError> {
     let loaded = craft_designcraft_format::load::<Document>(bytes)?;
     let mut doc = loaded.document;

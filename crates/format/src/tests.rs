@@ -235,7 +235,7 @@ fn roundtrip_with_assets() {
 fn save_v1(doc: &Document) -> Vec<u8> {
     let mut z = zip::ZipWriter::new(Cursor::new(Vec::new()));
     z.start_file("meta.json", zip::write::SimpleFileOptions::default()).unwrap();
-    z.write_all(br#"{"format": "pilotdesign", "version": 1}"#).unwrap();
+    z.write_all(br#"{"format": "designcraft", "version": 1}"#).unwrap();
     z.start_file("document.json", zip::write::SimpleFileOptions::default()).unwrap();
     z.write_all(&serde_json::to_vec(doc).unwrap()).unwrap();
     z.finish().unwrap().into_inner()

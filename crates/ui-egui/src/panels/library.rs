@@ -822,7 +822,7 @@ mod book_workflow_tests {
         for (folder, pages, style) in [("one & α", 1, "Book source"), ("two", 2, "Other source")] {
             let parent = dir.path().join(folder);
             std::fs::create_dir(&parent).unwrap();
-            let path = parent.join("Chapter.pilotdesign").to_string_lossy().into_owned();
+            let path = parent.join("Chapter.designcraft").to_string_lossy().into_owned();
             session.execute("file.new", &json!({"pages":pages})).unwrap();
             session.execute("style.paragraph.create", &json!({"name":style,"chars":{"size":20}})).unwrap();
             session.execute("file.saveAs", &json!({"path":path})).unwrap();
@@ -843,7 +843,7 @@ mod book_workflow_tests {
             session.execute("frame.create", &json!({"rect":rect})).unwrap();
         }
         session.execute("edit.undo", &json!({})).unwrap();
-        session.execute("file.saveAs", &json!({"path":dir.path().join("Unrelated.pilotdesign")})).unwrap();
+        session.execute("file.saveAs", &json!({"path":dir.path().join("Unrelated.designcraft")})).unwrap();
         let active = session.active().unwrap();
         assert_eq!((active.history.undo.len(), active.history.redo.len()), (1, 1));
         let mut app = DesignApp::new_for_panel_tests(session, crate::Services::default());
@@ -1371,7 +1371,7 @@ mod scripts_shelf_workflow_tests {
             }
             OriginalScriptGlyphs::LocalizedNames => {
                 texts.push("नाम & وصف".into());
-                texts.push("Script & نص.pilotdesign".into());
+                texts.push("Script & نص.designcraft".into());
             }
         }
         texts
@@ -1861,7 +1861,7 @@ mod scripts_shelf_workflow_tests {
             key(&mut h, Key::Escape);
             let shelf = h.state().app.ui.scripts.clone();
             let dir = tempfile::tempdir().unwrap();
-            let path = dir.path().join("Script & نص.pilotdesign");
+            let path = dir.path().join("Script & نص.designcraft");
             let expected = mark(&h).0;
             h.state_mut().app.run("file.saveAs", json!({"path":path})).unwrap();
             h.state_mut().app.run("file.open", json!({"path":path})).unwrap();

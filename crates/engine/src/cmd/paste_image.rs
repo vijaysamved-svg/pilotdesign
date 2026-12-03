@@ -204,7 +204,7 @@ mod tests {
 
         let saved = s.execute("file.serialize", &json!({})).unwrap();
         let mut t = Session::new();
-        t.execute("file.openBytes", &json!({"name": "a.pilotdesign", "base64": saved["base64"]})).unwrap();
+        t.execute("file.openBytes", &json!({"name": "a.designcraft", "base64": saved["base64"]})).unwrap();
         assert_eq!(placed_png(&t, id), png, "saved with the document");
 
         let idml = s.execute("file.exportIdml", &json!({})).unwrap();

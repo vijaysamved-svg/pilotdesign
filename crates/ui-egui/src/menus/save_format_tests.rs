@@ -14,7 +14,7 @@ fn choosing_idml_makes_save_suggest_and_write_idml() {
     // Preferences › File Handling: InDesign Markup.
     app.run("app.preferences", json!({})).unwrap();
     let d = app.ui.dialog.as_mut().unwrap();
-    assert_eq!(d.fields["saveFormat"], "pilotdesign", "PilotDesign's own format by default");
+    assert_eq!(d.fields["saveFormat"], "designcraft", "PilotDesign's own format by default");
     d.fields.insert("saveFormat".into(), json!("idml"));
     crate::dialogs::confirm(&mut app).unwrap();
     assert_eq!(app.session.prefs.save_format, pilotdesign_engine::SaveFormat::Idml);
@@ -34,11 +34,11 @@ fn choosing_idml_makes_save_suggest_and_write_idml() {
     let path = dir.path().join("Brochure.idml");
     assert!(pilotdesign_idml::is_idml(&std::fs::read(&path).unwrap()));
     assert_eq!(app.session.active().unwrap().path.as_deref(), Some(path.to_str().unwrap()));
-    // Back to PilotDesign's format: Save As suggests .pilotdesign again.
+    // Back to PilotDesign's format: Save As suggests .designcraft again.
     app.run("app.preferences", json!({})).unwrap();
     let d = app.ui.dialog.as_mut().unwrap();
     assert_eq!(d.fields["saveFormat"], "idml", "the dialog shows the current choice");
-    d.fields.insert("saveFormat".into(), json!("pilotdesign"));
+    d.fields.insert("saveFormat".into(), json!("designcraft"));
     crate::dialogs::confirm(&mut app).unwrap();
     let seen = suggested.clone();
     app.answer_dialogs(move |request| {
@@ -50,23 +50,23 @@ fn choosing_idml_makes_save_suggest_and_write_idml() {
     app.settle_dialogs();
     // Started beside the saved file.
     let suggested = suggested.lock().unwrap().clone();
-    assert_eq!(std::path::Path::new(&suggested).file_name().unwrap(), "Brochure.pilotdesign", "{suggested}");
+    assert_eq!(std::path::Path::new(&suggested).file_name().unwrap(), "Brochure.designcraft", "{suggested}");
 }
 
 #[test]
 fn a_typed_extension_is_kept() {
     assert_eq!(super::run::with_save_extension("/a/Brochure", "idml"), "/a/Brochure.idml");
-    assert_eq!(super::run::with_save_extension("/a/Brochure.idml", "pilotdesign"), "/a/Brochure.idml");
-    assert_eq!(super::run::with_save_extension("/a/Brochure.pilotdesign", "idml"), "/a/Brochure.pilotdesign");
-    assert_eq!(super::run::with_save_extension("/a/Brochure.IDML", "pilotdesign"), "/a/Brochure.IDML");
+    assert_eq!(super::run::with_save_extension("/a/Brochure.idml", "designcraft"), "/a/Brochure.idml");
+    assert_eq!(super::run::with_save_extension("/a/Brochure.designcraft", "idml"), "/a/Brochure.designcraft");
+    assert_eq!(super::run::with_save_extension("/a/Brochure.IDML", "designcraft"), "/a/Brochure.IDML");
     // A dot in the name isn't an extension: the chosen format is added.
     assert_eq!(super::run::with_save_extension("/a/Issue 3.1", "idml"), "/a/Issue 3.1.idml");
-    assert_eq!(super::run::with_save_extension("/a/v1.2 Brochure", "pilotdesign"), "/a/v1.2 Brochure.pilotdesign");
+    assert_eq!(super::run::with_save_extension("/a/v1.2 Brochure", "designcraft"), "/a/v1.2 Brochure.designcraft");
 }
 /// The web build saves by download: the download is named and written in the chosen format.
 #[test]
 fn a_download_save_follows_the_save_format() {
-    for (format, ext) in [("idml", "idml"), ("pilotdesign", "pilotdesign")] {
+    for (format, ext) in [("idml", "idml"), ("designcraft", "designcraft")] {
         let dir = tempfile::tempdir().unwrap();
         // The title is a path in the temporary folder: on the desktop, marking the download
         // saved writes there too.
@@ -173,7 +173,7 @@ fn an_idml_save_that_would_lose_notes_asks_first() {
     // ⌘S to its own IDML file asks again; Save as PilotDesign… saves as PilotDesign instead.
     app.run("note.new", json!({"text": "And this"})).unwrap();
     let before = std::fs::read(&idml).unwrap();
-    let native = dir.path().join("Notes.pilotdesign");
+    let native = dir.path().join("Notes.designcraft");
     answer_with(&mut app, &native);
     app.run("app.save", json!({})).unwrap();
     assert_eq!(app.ui.dialog.as_ref().map(|d| d.id.as_str()), Some("idmlLoss"));
@@ -215,7 +215,7 @@ fn a_download_that_would_lose_notes_asks_first() {
     crate::dialogs::confirm(&mut app).unwrap();
     let got = got.lock().unwrap();
     let [(name, bytes)] = got.as_slice() else { panic!("one download: {:?}", got.len()) };
-    assert!(name.ends_with("Notes.pilotdesign"), "{name}");
+    assert!(name.ends_with("Notes.designcraft"), "{name}");
     assert!(!pilotdesign_idml::is_idml(bytes));
     assert!(!app.session.active().unwrap().is_dirty());
 }
@@ -239,7 +239,7 @@ fn dont_ask_again_holds_for_the_document_in_this_session() {
     let d = app.ui.dialog.as_mut().expect("asked again");
     d.fields.insert("dontAskAgain".into(), json!(true));
     d.fields.insert("asPilotdesign".into(), json!(true));
-    answer_with(&mut app, &dir.path().join("Notes.pilotdesign"));
+    answer_with(&mut app, &dir.path().join("Notes.designcraft"));
     crate::dialogs::confirm(&mut app).unwrap();
     app.settle_dialogs();
     app.run("app.saveDialog", json!({"path": idml.to_string_lossy()})).unwrap();

@@ -1420,7 +1420,7 @@ mod attributes_workflow_tests {
         let other = h.state_mut().app.run("frame.create", json!({"rect":[10,10,40,40]})).unwrap()["id"].as_u64().unwrap();
         assert_eq!(other, ids[0], "real different documents reuse document-local object IDs");
         let dir = tempfile::tempdir().unwrap();
-        h.state_mut().app.run("file.saveAs", json!({"path":dir.path().join("Other.pilotdesign")})).unwrap();
+        h.state_mut().app.run("file.saveAs", json!({"path":dir.path().join("Other.designcraft")})).unwrap();
         idle(&mut h, 2);
         let before = mark(&h);
         let start = h.state().app.session.journal.len();
@@ -1550,7 +1550,7 @@ mod attributes_workflow_tests {
         }
         assert_eq!(flags(&h, ids[0]), [true; 4]);
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("Attributes & α.pilotdesign");
+        let path = dir.path().join("Attributes & α.designcraft");
         h.state_mut().app.run("file.saveAs", json!({"path":path})).unwrap();
         assert!(path.is_file());
         let mut reopened = pilotdesign_engine::Session::new();

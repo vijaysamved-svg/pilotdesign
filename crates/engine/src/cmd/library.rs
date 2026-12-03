@@ -12,7 +12,7 @@ use crate::{Result, Session};
 pub struct LibraryItem {
     pub name: String,
     pub description: String,
-    /// A `.pilotdesign` snippet, base64.
+    /// A `.designcraft` snippet, base64.
     pub snippet: String,
 }
 

@@ -1522,7 +1522,7 @@ fn dialogs_about_and_quick_apply_block_native_floating_windows() {
 #[allow(clippy::field_reassign_with_default, reason = "OsFile is non-exhaustive: it has no struct expression outside its crate")]
 fn a_document_dropped_on_a_floating_panel_window_opens() {
     let dir = tempfile::tempdir().unwrap();
-    let path = dir.path().join("dropped.pilotdesign");
+    let path = dir.path().join("dropped.designcraft");
     let mut saved = app();
     saved.run("file.new", json!({})).unwrap();
     saved.run("file.save", json!({"path": path})).unwrap();
@@ -1531,7 +1531,7 @@ fn a_document_dropped_on_a_floating_panel_window_opens() {
     assert!(app.session.documents().is_empty());
     // The files the floating panel window's OS window reports dropped: the framework's `OsFile`, by path.
     let mut file = craft_ui::runtime::drag::OsFile::default();
-    file.name = "dropped.pilotdesign".to_owned();
+    file.name = "dropped.designcraft".to_owned();
     file.path = Some(path.clone());
     open_window_drops(&mut app, &[file]);
     assert_eq!(app.session.documents().len(), 1, "the dropped document opens");

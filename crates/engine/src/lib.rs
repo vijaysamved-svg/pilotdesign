@@ -363,7 +363,7 @@ impl Prefs {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SaveFormat {
-    /// PilotDesign's own `.pilotdesign` package.
+    /// PilotDesign's own `.designcraft` package.
     #[default]
     Pilotdesign,
     /// InDesign Markup (`.idml`), with the images embedded.
@@ -374,7 +374,7 @@ impl SaveFormat {
     /// The file extension, without its dot.
     pub fn extension(self) -> &'static str {
         match self {
-            SaveFormat::Pilotdesign => "pilotdesign",
+            SaveFormat::Pilotdesign => "designcraft",
             SaveFormat::Idml => "idml",
         }
     }

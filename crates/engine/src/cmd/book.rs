@@ -85,7 +85,7 @@ impl ChapterBatch {
             return Err(bad(command, format!("a book update supports at most {MAX_BATCH_CHAPTERS} chapters")));
         }
         let directory = tempfile::Builder::new()
-            .prefix(".pilotdesign-book-")
+            .prefix(".designcraft-book-")
             .tempdir()
             .map_err(|e| EngineError::Other(format!("{command}: cannot stage chapter changes: {e}")))?;
         Ok(Self { directory, chapters: Vec::with_capacity(chapters), command })
@@ -150,7 +150,7 @@ fn writable_chapter(s: &Session, path: &str, command: &'static str) -> Result<()
     // writable directory even when an in-place write would be permitted.
     crate::io::writable(&target).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     let parent = target.parent().ok_or_else(|| bad(command, format!("chapter {path} has no parent folder")))?;
-    tempfile::Builder::new().prefix(".pilotdesign-book-check-").tempfile_in(parent).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    tempfile::Builder::new().prefix(".designcraft-book-check-").tempfile_in(parent).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     Ok(())
 }
 
@@ -408,11 +408,11 @@ mod tests {
         let mut s = Session::new();
         s.execute("book.new", &json!({"path": p("Field Guide.dcbook")})).unwrap();
         let chapters = [
-            ("a.pilotdesign", json!({"style": "upperRoman"})),
-            ("b.pilotdesign", json!({"source": "sameAsPrevious"})),
-            ("c.pilotdesign", json!({})),
-            ("d.pilotdesign", json!({"start": 7, "style": "lowerLetters"})),
-            ("e.pilotdesign", json!({})),
+            ("a.designcraft", json!({"style": "upperRoman"})),
+            ("b.designcraft", json!({"source": "sameAsPrevious"})),
+            ("c.designcraft", json!({})),
+            ("d.designcraft", json!({"start": 7, "style": "lowerLetters"})),
+            ("e.designcraft", json!({})),
         ];
         for (name, numbering) in &chapters {
             s.execute("file.new", &json!({})).unwrap();
@@ -427,9 +427,9 @@ mod tests {
         let r = s.execute("book.paginate", &json!({})).unwrap();
         // Same as previous takes the number, written in the document's own style.
         assert_eq!(r["chapters"], json!(["I", "1", "2", "g", "8"]));
-        assert_eq!(super::load(&p("e.pilotdesign")).unwrap().settings.chapter_number, 8);
+        assert_eq!(super::load(&p("e.designcraft")).unwrap().settings.chapter_number, 8);
         // An open chapter (e) names its book.
-        s.execute("file.open", &json!({"path": p("e.pilotdesign")})).unwrap();
+        s.execute("file.open", &json!({"path": p("e.designcraft")})).unwrap();
         assert_eq!(s.execute("layout.chapterNumbering", &json!({})).unwrap()["book"], "Field Guide");
         std::fs::remove_dir_all(&dir).ok();
     }
@@ -440,22 +440,22 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let p = |n: &str| dir.join(n).to_string_lossy().to_string();
         let mut s = Session::new();
-        for (name, pages, style) in [("a.pilotdesign", 3, "Chapter Head"), ("b.pilotdesign", 2, "Other")] {
+        for (name, pages, style) in [("a.designcraft", 3, "Chapter Head"), ("b.designcraft", 2, "Other")] {
             s.execute("file.new", &json!({"pages": pages})).unwrap();
             s.execute("style.paragraph.create", &json!({"name": style, "chars": {"size": 20}})).unwrap();
             s.execute("file.saveAs", &json!({"path": p(name)})).unwrap();
             s.execute("file.close", &json!({})).unwrap();
         }
         s.execute("book.new", &json!({"path": p("book.dcbook")})).unwrap();
-        s.execute("book.add", &json!({"path": p("a.pilotdesign")})).unwrap();
-        s.execute("book.add", &json!({"path": p("b.pilotdesign")})).unwrap();
+        s.execute("book.add", &json!({"path": p("a.designcraft")})).unwrap();
+        s.execute("book.add", &json!({"path": p("b.designcraft")})).unwrap();
         let l = s.execute("book.list", &json!({})).unwrap();
         assert_eq!(l["documents"][1]["firstPage"], 4);
         assert_eq!(s.execute("book.paginate", &json!({})).unwrap()["pages"], 5);
-        let b = super::load(&p("b.pilotdesign")).unwrap();
+        let b = super::load(&p("b.designcraft")).unwrap();
         assert_eq!(b.page_name(0), "4", "continues after the first document");
         assert_eq!(s.execute("book.syncStyles", &json!({})).unwrap()["synced"], 1);
-        assert!(super::load(&p("b.pilotdesign")).unwrap().styles.para("Chapter Head").is_some());
+        assert!(super::load(&p("b.designcraft")).unwrap().styles.para("Chapter Head").is_some());
         let r = s.execute("book.exportPdf", &json!({})).unwrap();
         assert_eq!(r["pages"], 5);
         let bytes = super::super::file::base64_decode(r["base64"].as_str().unwrap());
@@ -503,18 +503,18 @@ mod tests {
     fn adding_a_chapter_keeps_the_existing_style_source() {
         let dir = tempfile::TempDir::new().unwrap();
         let path = dir.path().join("book.dcbook");
-        let inserted = dir.path().join("inserted.pilotdesign");
+        let inserted = dir.path().join("inserted.designcraft");
         let inserted = inserted.to_str().unwrap();
         let doc = pilotdesign_doc::Document::new(&Default::default());
         std::fs::write(inserted, pilotdesign_format::save(&doc).unwrap()).unwrap();
-        let chapters = ["a.pilotdesign", "b.pilotdesign", "c.pilotdesign"];
+        let chapters = ["a.designcraft", "b.designcraft", "c.designcraft"];
         for (documents, source, at, expected_index, expected_source) in [
-            (&chapters[..], 1, 0, 2, Some("b.pilotdesign")),
-            (&chapters[..], 1, 1, 2, Some("b.pilotdesign")),
-            (&chapters[..], 1, 2, 1, Some("b.pilotdesign")),
-            (&chapters[..], 1, 3, 1, Some("b.pilotdesign")),
+            (&chapters[..], 1, 0, 2, Some("b.designcraft")),
+            (&chapters[..], 1, 1, 2, Some("b.designcraft")),
+            (&chapters[..], 1, 2, 1, Some("b.designcraft")),
+            (&chapters[..], 1, 3, 1, Some("b.designcraft")),
             (&[][..], 0, 0, 0, Some(inserted)),
-            (&chapters[..], 3, 0, 3, Some("c.pilotdesign")),
+            (&chapters[..], 3, 0, 3, Some("c.designcraft")),
             (&chapters[..], usize::MAX, 0, usize::MAX, None),
         ] {
             let mut s = open_book_fixture(&path, documents, source);
@@ -528,17 +528,17 @@ mod tests {
     fn removing_a_chapter_keeps_a_surviving_style_source() {
         let dir = tempfile::TempDir::new().unwrap();
         let path = dir.path().join("book.dcbook");
-        let chapters = ["a.pilotdesign", "b.pilotdesign", "c.pilotdesign"];
+        let chapters = ["a.designcraft", "b.designcraft", "c.designcraft"];
         for (documents, source, removed, expected_index, expected_source) in [
-            (&chapters[..], 1, 0, 0, Some("b.pilotdesign")),
-            (&chapters[..], 2, 0, 1, Some("c.pilotdesign")),
-            (&chapters[..], 1, 2, 1, Some("b.pilotdesign")),
-            (&chapters[..], 0, 2, 0, Some("a.pilotdesign")),
-            (&chapters[..], 1, 1, 1, Some("c.pilotdesign")),
-            (&chapters[..], 2, 2, 0, Some("a.pilotdesign")),
+            (&chapters[..], 1, 0, 0, Some("b.designcraft")),
+            (&chapters[..], 2, 0, 1, Some("c.designcraft")),
+            (&chapters[..], 1, 2, 1, Some("b.designcraft")),
+            (&chapters[..], 0, 2, 0, Some("a.designcraft")),
+            (&chapters[..], 1, 1, 1, Some("c.designcraft")),
+            (&chapters[..], 2, 2, 0, Some("a.designcraft")),
             (&chapters[..1], 0, 0, 0, None),
-            (&chapters[..], 3, 0, 0, Some("b.pilotdesign")),
-            (&chapters[..], usize::MAX, 0, 0, Some("b.pilotdesign")),
+            (&chapters[..], 3, 0, 0, Some("b.designcraft")),
+            (&chapters[..], usize::MAX, 0, 0, Some("b.designcraft")),
         ] {
             let mut s = open_book_fixture(&path, documents, source);
             s.execute("book.remove", &json!({"index": removed})).unwrap();

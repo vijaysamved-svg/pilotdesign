@@ -1045,7 +1045,7 @@ pub(super) mod image_place_tests {
             assert!((size.0 - ew).abs() < 1e-6 && (size.1 - eh).abs() < 1e-6, "{ppm:?}: {size:?}");
 
             let dir = tempfile::tempdir().unwrap();
-            let path = dir.path().join("placed.pilotdesign");
+            let path = dir.path().join("placed.designcraft");
             session.execute("file.save", &json!({"path": path.to_string_lossy()})).unwrap();
             let mut reopened = Session::new();
             reopened.execute("file.open", &json!({"path": path.to_string_lossy()})).unwrap();

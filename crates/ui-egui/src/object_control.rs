@@ -877,7 +877,7 @@ mod auto_fit_workflow_tests {
     fn installed_auto_fit_held_pointer_cannot_cross_revert_with_same_uid_and_item_ids() {
         let (mut app, ids) = fixture();
         let dir = tempfile::tempdir().unwrap();
-        app.run("file.saveAs", json!({"path":dir.path().join("AutoFit.pilotdesign")})).unwrap();
+        app.run("file.saveAs", json!({"path":dir.path().join("AutoFit.designcraft")})).unwrap();
         app.run("transform.move", json!({"dx":7.0,"dy":9.0,"content":true})).unwrap();
         let mut h = harness(app);
         let uid = h.state().app.session.active().unwrap().uid;

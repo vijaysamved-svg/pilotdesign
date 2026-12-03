@@ -18,7 +18,7 @@ pub struct RecentPreview {
 /// `pilotdesign_format::MAX_PREVIEW_BYTES`, but a small PNG can claim a huge picture).
 const MAX_PREVIEW_PIXELS: u64 = 1 << 24;
 
-/// The picture a `.pilotdesign` file saved of its first page; None when the file is gone, isn't
+/// The picture a `.designcraft` file saved of its first page; None when the file is gone, isn't
 /// ours, or was saved before files had one (it gets one when saved again).
 pub fn recent_preview(path: &str) -> Option<RecentPreview> {
     #[cfg(not(target_arch = "wasm32"))]
@@ -317,7 +317,7 @@ mod document_fonts_tests {
         let fonts = dir.join(DOCUMENT_FONTS_FOLDER);
         std::fs::write(fonts.join("open.ttf"), font_with(FAMILY, &['H', 'e', 'l', 'o']).unwrap()).unwrap();
         std::fs::write(fonts.join("broken.otf"), b"not a font").unwrap();
-        let path = dir.join("Brochure.pilotdesign");
+        let path = dir.join("Brochure.designcraft");
         write_document(&path, FAMILY);
         assert!(!FontDb::global().has_family(FAMILY));
 
@@ -403,7 +403,7 @@ mod document_fonts_tests {
         let cwd = std::env::current_dir().unwrap();
         std::fs::create_dir("nested").unwrap();
         std::fs::create_dir("other").unwrap();
-        for extension in ["idml", "pilotdesign"] {
+        for extension in ["idml", "designcraft"] {
             let path = PathBuf::from(format!("t.{extension}"));
             write_document(&cwd.join(&path), FAMILY);
             write_document(&cwd.join("other").join(&path), FAMILY);
@@ -418,7 +418,7 @@ mod document_fonts_tests {
                 // Both spellings exist on case-sensitive file systems; the exact name still wins.
                 assert_eq!(super::document_fonts_folder(Path::new("")), Path::new(".").join(DOCUMENT_FONTS_FOLDER));
             }
-            for extension in ["idml", "pilotdesign"] {
+            for extension in ["idml", "designcraft"] {
                 let name = format!("t.{extension}");
                 for path in [PathBuf::from(&name), Path::new(".").join(&name), Path::new("nested/..").join(&name), cwd.join(&name)] {
                     let mut s = Session::new();
@@ -433,7 +433,7 @@ mod document_fonts_tests {
         // Opening a second document without the folder must not inherit the first one's font.
         let mut s = Session::new();
         assert_eq!(open(&mut s, Path::new("t.idml"))["documentFonts"], 1);
-        assert_eq!(open(&mut s, Path::new("other/t.pilotdesign"))["documentFonts"], 0);
+        assert_eq!(open(&mut s, Path::new("other/t.designcraft"))["documentFonts"], 0);
         assert_eq!(font_entry(&mut s, FAMILY)["missing"], true);
         s.execute("file.activate", &json!({"index": 0})).unwrap();
         assert_eq!(font_entry(&mut s, FAMILY)["source"], "document");
@@ -452,7 +452,7 @@ mod document_fonts_tests {
         let dir = std::env::temp_dir().join(format!("dc-open-docfonts-none-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let path = dir.join("Plain.pilotdesign");
+        let path = dir.join("Plain.designcraft");
         write_document(&path, pilotdesign_fonts::DEFAULT_FAMILY);
         let r = Session::new().execute("file.open", &json!({"path": path.to_string_lossy()})).unwrap();
         assert_eq!((r["documentFonts"].clone(), r["warnings"].clone()), (json!(0), json!([])), "{r}");
@@ -463,12 +463,12 @@ mod document_fonts_tests {
         const FAMILY: &str = "DocFont Scoped";
         let (a, b) = (temp_dir("scoped-a"), temp_dir("scoped-b"));
         std::fs::write(a.join(DOCUMENT_FONTS_FOLDER).join("scoped.ttf"), font_with(FAMILY, &['H', 'e', 'l', 'o']).unwrap()).unwrap();
-        write_document(&a.join("A.pilotdesign"), FAMILY);
-        write_document(&b.join("B.pilotdesign"), FAMILY);
+        write_document(&a.join("A.designcraft"), FAMILY);
+        write_document(&b.join("B.designcraft"), FAMILY);
 
         let mut s = Session::new();
-        assert_eq!(open(&mut s, &a.join("A.pilotdesign"))["documentFonts"], 1);
-        assert_eq!(open(&mut s, &b.join("B.pilotdesign"))["documentFonts"], 0);
+        assert_eq!(open(&mut s, &a.join("A.designcraft"))["documentFonts"], 1);
+        assert_eq!(open(&mut s, &b.join("B.designcraft"))["documentFonts"], 0);
         // B, open at the same time, doesn't have A's font.
         assert_eq!(font_entry(&mut s, FAMILY)["missing"], true);
         assert!(glyph_faces(&s).iter().all(|(_, f)| f.family != FAMILY), "{:?}", glyph_faces(&s));
@@ -488,12 +488,12 @@ mod document_fonts_tests {
         std::fs::write(&a_font, font_with(FAMILY, &['a', 'b']).unwrap()).unwrap();
         std::fs::write(&b_font, font_with(FAMILY, &['b']).unwrap()).unwrap();
         // The same words in both: the word cache must not hand one document's shaping to the other.
-        write_document_with(&a.join("A.pilotdesign"), FAMILY, "ab ab ab");
-        write_document_with(&b.join("B.pilotdesign"), FAMILY, "ab ab ab");
+        write_document_with(&a.join("A.designcraft"), FAMILY, "ab ab ab");
+        write_document_with(&b.join("B.designcraft"), FAMILY, "ab ab ab");
 
         let mut s = Session::new();
-        open(&mut s, &a.join("A.pilotdesign"));
-        open(&mut s, &b.join("B.pilotdesign"));
+        open(&mut s, &a.join("A.designcraft"));
+        open(&mut s, &b.join("B.designcraft"));
         // Fallback fonts for the `a` B's font lacks: never A's font.
         s.execute("document.preferences", &json!({"glyphFallback": true})).unwrap();
         let in_b = glyph_faces(&s);
@@ -518,7 +518,7 @@ mod document_fonts_tests {
         const FAMILY: &str = "DocFont Closed";
         let dir = temp_dir("closed");
         std::fs::write(dir.join(DOCUMENT_FONTS_FOLDER).join("closed.ttf"), font_with(FAMILY, &['H', 'e', 'l', 'o']).unwrap()).unwrap();
-        let path = dir.join("Closed.pilotdesign");
+        let path = dir.join("Closed.designcraft");
         write_document(&path, FAMILY);
 
         let mut s = Session::new();
@@ -541,7 +541,7 @@ mod document_fonts_tests {
         const FAMILY: &str = "DocFont Reverted";
         let dir = temp_dir("revert");
         std::fs::write(dir.join(DOCUMENT_FONTS_FOLDER).join("revert.ttf"), font_with(FAMILY, &['H', 'e', 'l', 'o']).unwrap()).unwrap();
-        let path = dir.join("Revert.pilotdesign");
+        let path = dir.join("Revert.designcraft");
         write_document(&path, FAMILY);
 
         let mut s = Session::new();
@@ -558,7 +558,7 @@ mod document_fonts_tests {
         const FAMILY: &str = "DocFont Linked";
         let dir = temp_dir("linked");
         std::fs::write(dir.join(DOCUMENT_FONTS_FOLDER).join("linked.ttf"), font_with(FAMILY, &['H', 'e', 'l', 'o']).unwrap()).unwrap();
-        let path = dir.join("Linked.pilotdesign");
+        let path = dir.join("Linked.designcraft");
         write_document(&path, FAMILY);
 
         let mut s = Session::new();
@@ -613,26 +613,26 @@ mod open_bytes_tests {
         }
     }
 
-    /// A `.pilotdesign` file opened from bytes under its file name (a browser or host passes the
+    /// A `.designcraft` file opened from bytes under its file name (a browser or host passes the
     /// name it has) is titled without the extension, as an IDML file is, so saving it gives
-    /// `Brochure.pilotdesign` and not `Brochure.pilotdesign.pilotdesign`.
+    /// `Brochure.designcraft` and not `Brochure.designcraft.designcraft`.
     #[test]
     fn open_bytes_titles_a_native_document_without_its_extension() {
         let mut s = Session::new();
         s.execute("file.new", &json!({})).unwrap();
         let native = s.execute("file.serialize", &json!({})).unwrap();
         for (name, title) in [
-            ("Brochure.pilotdesign", "Brochure"),
+            ("Brochure.designcraft", "Brochure"),
             ("Brochure.PilotDesign", "Brochure"),
             ("Brochure", "Brochure"),
             ("Brochure.v2", "Brochure.v2"),
             ("Brochure.indd", "Brochure.indd"),
             ("Brochure.INDT", "Brochure.INDT"),
-            ("Brochure.pilotdesign.pilotdesign", "Brochure.pilotdesign"),
-            (".pilotdesign", ".pilotdesign"),
+            ("Brochure.designcraft.designcraft", "Brochure.designcraft"),
+            (".designcraft", ".designcraft"),
             // Names that aren't ASCII: cutting the extension's length off the end of the last one
             // would land inside its `é`.
-            ("Präsentation.pilotdesign", "Präsentation"),
+            ("Präsentation.designcraft", "Präsentation"),
             ("日本.PILOTDESIGN", "日本"),
             ("é", "é"),
             ("épilotdesign", "épilotdesign"),
@@ -668,15 +668,15 @@ mod recent_tests {
     fn open_and_save_order_the_list_without_duplicates() {
         let dir = temp_dir("order");
         let mut s = Session::new();
-        let a = saved(&mut s, &dir.join("a.pilotdesign"));
-        let b = saved(&mut s, &dir.join("b.pilotdesign"));
+        let a = saved(&mut s, &dir.join("a.designcraft"));
+        let b = saved(&mut s, &dir.join("b.designcraft"));
         assert_eq!(s.prefs.recent_files, [b.clone(), a.clone()]);
         s.execute("file.open", &json!({"path": a})).unwrap();
         assert_eq!(s.prefs.recent_files, [a.clone(), b.clone()], "reopening moves it to the front, once");
-        s.execute("file.saveACopy", &json!({"path": dir.join("copy.pilotdesign").to_string_lossy()})).unwrap();
+        s.execute("file.saveACopy", &json!({"path": dir.join("copy.designcraft").to_string_lossy()})).unwrap();
         assert_eq!(s.prefs.recent_files, [a.clone(), b.clone()], "a copy isn't a recent file");
         let rows = s.execute("file.recentFiles", &json!({})).unwrap();
-        assert_eq!(rows[0], json!({"path": a, "name": "a.pilotdesign", "exists": true}));
+        assert_eq!(rows[0], json!({"path": a, "name": "a.designcraft", "exists": true}));
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -684,8 +684,8 @@ mod recent_tests {
     fn open_recent_reopens_and_a_missing_file_is_an_error_that_keeps_it_listed() {
         let dir = temp_dir("open");
         let mut s = Session::new();
-        let a = saved(&mut s, &dir.join("a.pilotdesign"));
-        let b = saved(&mut s, &dir.join("b.pilotdesign"));
+        let a = saved(&mut s, &dir.join("a.designcraft"));
+        let b = saved(&mut s, &dir.join("b.designcraft"));
         let r = s.execute("file.openRecent", &json!({"index": 1})).unwrap();
         assert_eq!(s.documents()[r["index"].as_u64().unwrap() as usize].path.as_deref(), Some(a.as_str()));
         assert_eq!(s.prefs.recent_files, [a.clone(), b.clone()]);
@@ -710,18 +710,18 @@ mod recent_tests {
     fn saved_files_carry_a_first_page_preview() {
         let dir = temp_dir("preview");
         let mut s = Session::new();
-        let a = saved(&mut s, &dir.join("a.pilotdesign"));
+        let a = saved(&mut s, &dir.join("a.designcraft"));
         let p = super::recent_preview(&a).expect("a preview");
         assert_eq!(p.width.max(p.height), super::PREVIEW_PX as u32);
         assert_eq!(p.rgba.len(), (p.width * p.height * 4) as usize);
         assert!(p.rgba.as_chunks::<4>().0.iter().any(|px| px[3] == 255), "the page is drawn, not left transparent");
-        let copy = dir.join("copy.pilotdesign");
+        let copy = dir.join("copy.designcraft");
         s.execute("file.saveACopy", &json!({"path": copy.to_string_lossy()})).unwrap();
         assert!(super::recent_preview(&copy.to_string_lossy()).is_some(), "Save a Copy has one too");
         // Files without one (saved before previews), missing files and other files have none.
-        let old = dir.join("old.pilotdesign");
+        let old = dir.join("old.designcraft");
         std::fs::write(&old, super::to_bytes(&s.doc().unwrap().doc).unwrap()).unwrap();
-        for path in [old, dir.join("gone.pilotdesign"), dir.clone()] {
+        for path in [old, dir.join("gone.designcraft"), dir.clone()] {
             assert!(super::recent_preview(&path.to_string_lossy()).is_none(), "{path:?}");
         }
         let _ = std::fs::remove_dir_all(&dir);
@@ -731,16 +731,16 @@ mod recent_tests {
     fn the_list_keeps_at_most_the_preferred_count() {
         let mut s = Session::new();
         for i in 0..30 {
-            s.prefs.note_recent_file(&format!("/work/{i}.pilotdesign"));
+            s.prefs.note_recent_file(&format!("/work/{i}.designcraft"));
         }
         assert_eq!(s.prefs.recent_files.len(), 20, "default: 20");
-        assert_eq!(s.prefs.recent_files[0], "/work/29.pilotdesign");
+        assert_eq!(s.prefs.recent_files[0], "/work/29.designcraft");
         s.execute("prefs.set", &json!({"recentFilesMax": 3})).unwrap();
-        assert_eq!(s.prefs.recent_files, ["/work/29.pilotdesign", "/work/28.pilotdesign", "/work/27.pilotdesign"]);
+        assert_eq!(s.prefs.recent_files, ["/work/29.designcraft", "/work/28.designcraft", "/work/27.designcraft"]);
         assert_eq!(s.execute("prefs.set", &json!({"recentFilesMax": 4_000_000_000u64})).unwrap()["recentFilesMax"], crate::MAX_RECENT_FILES);
         assert!(s.execute("prefs.set", &json!({"recentFilesMax": -1})).is_err());
         s.execute("prefs.set", &json!({"recentFilesMax": 0})).unwrap();
-        s.prefs.note_recent_file("/work/new.pilotdesign");
+        s.prefs.note_recent_file("/work/new.designcraft");
         assert!(s.prefs.recent_files.is_empty(), "0 keeps no list");
     }
 
@@ -748,10 +748,10 @@ mod recent_tests {
     #[test]
     fn the_list_survives_a_restart() {
         let mut s = Session::new();
-        s.prefs.note_recent_file("/work/a.pilotdesign");
+        s.prefs.note_recent_file("/work/a.designcraft");
         let saved = serde_json::to_vec(&s.prefs).unwrap();
         let back: crate::Prefs = serde_json::from_slice(&saved).unwrap();
-        assert_eq!(back.recent_files, ["/work/a.pilotdesign"]);
+        assert_eq!(back.recent_files, ["/work/a.designcraft"]);
         assert_eq!(back.recent_files_max, 20);
         let old: crate::Prefs = serde_json::from_slice(br#"{"recoveryMinutes": 2.0}"#).unwrap();
         assert!(old.recent_files.is_empty(), "older prefs.json without the list still load");
@@ -777,7 +777,7 @@ mod read_install_tests {
         std::fs::create_dir_all(&dir).unwrap();
         let image = dir.join("photo.png");
         std::fs::write(&image, pilotdesign_render::Rendered { width: 40, height: 20, pixels: [200, 90, 30, 255].repeat(800) }.to_png()).unwrap();
-        let path = dir.join("Brochure.pilotdesign").to_string_lossy().to_string();
+        let path = dir.join("Brochure.designcraft").to_string_lossy().to_string();
         let mut writer = Session::new();
         writer.execute("file.new", &json!({})).unwrap();
         writer.execute("frame.create", &json!({"rect": [36, 36, 300, 200], "content": "text", "text": "Hello"})).unwrap();
