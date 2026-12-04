@@ -365,6 +365,8 @@ impl Prefs {
 pub enum SaveFormat {
     /// PilotDesign's own `.designcraft` package.
     #[default]
+    /// Stored as "designcraft": the format name the borrowed format library and saved settings use.
+    #[serde(rename = "designcraft")]
     Pilotdesign,
     /// InDesign Markup (`.idml`), with the images embedded.
     Idml,
