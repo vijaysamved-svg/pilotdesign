@@ -74,7 +74,11 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: tests
+      - name: Test runner upstream uses (one process per test, so memory is freed between tests)
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
       - name: Download every library first (some tests read them offline, as upstream's CI does)
         run: cargo fetch --locked
       - name: Run the tests
-        run: cargo test --locked -p pilotdesign-engine -p pilotdesign-ui-egui --no-fail-fast -- --test-threads=1
+        run: cargo nextest run --locked -p pilotdesign-engine -p pilotdesign-ui-egui --no-fail-fast --test-threads 2
