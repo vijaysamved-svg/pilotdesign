@@ -380,7 +380,8 @@ mod tests {
                 let galley = plain(ctx, &text, FontId::proportional(15.0), Color32::WHITE);
                 let glyphs = &galley.rows[0].glyphs;
                 let x = |c| glyphs.iter().find(|g| g.chr == c && g.advance_width > 0.0).unwrap().pos.x;
-                assert!(x('ج') < x('P') && x('P') < x('ف'), "Arabic name must keep its internal RTL order");
+                // 'F' of "PDF": the brand name "PilotDesign" has a 'P' of its own.
+                assert!(x('ج') < x('F') && x('F') < x('ف'), "Arabic name must keep its internal RTL order");
                 assert_eq!(galley.job.text, text);
             }
         });
