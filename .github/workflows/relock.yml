@@ -1,0 +1,18 @@
+# One-off: update Cargo.lock to the current Cargo.toml (no other upgrades) and hand it back as an artifact for review.
+name: Relock
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  relock:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Update the lock file only where Cargo.toml changed
+        run: cargo metadata --format-version 1 > NUL
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cargo.lock
+          path: Cargo.lock
