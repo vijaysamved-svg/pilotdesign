@@ -2275,398 +2275,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotdesign"
-version = "0.22.0"
-dependencies = [
- "arboard",
- "craft-nightly",
- "craft-update",
- "pilotdesign-engine",
- "pilotdesign-ui-egui",
- "eframe",
- "egui",
- "fmv-macos-events",
- "log",
- "muda",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "rfd",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "winit",
- "winresource",
- "winsafe",
-]
-
-[[package]]
-name = "pilotdesign-cli"
-version = "0.22.0"
-dependencies = [
- "craft-file-formats",
- "craft-image-codecs",
- "pilotdesign-color",
- "pilotdesign-compose",
- "pilotdesign-doc",
- "pilotdesign-engine",
- "pilotdesign-format",
- "pilotdesign-geom",
- "pilotdesign-mcp",
- "pilotdesign-pdf",
- "pilotdesign-render",
- "image",
- "serde_json",
-]
-
-[[package]]
-name = "pilotdesign-color"
-version = "0.22.0"
-dependencies = [
- "craft-cms",
- "kurbo",
- "proptest",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotdesign-compose"
-version = "0.22.0"
-dependencies = [
- "pilotdesign-color",
- "pilotdesign-doc",
- "pilotdesign-fonts",
- "pilotdesign-geom",
- "fancy-regex",
- "hypher",
- "log",
- "miniz_oxide 0.8.9",
- "proptest",
- "regex",
- "unicode-bidi",
- "unicode-bidi-mirroring",
- "unicode-script",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "pilotdesign-doc"
-version = "0.22.0"
-dependencies = [
- "chrono",
- "pilotdesign-color",
- "pilotdesign-geom",
- "proptest",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotdesign-engine"
-version = "0.22.0"
-dependencies = [
- "caseless",
- "craft-atomic",
- "craft-csv",
- "craft-docpath",
- "craft-file-formats",
- "craft-indd",
- "craft-mime",
- "craft-prepress",
- "craft-print",
- "craft-svg",
- "craft-xml",
- "pilotdesign-color",
- "pilotdesign-compose",
- "pilotdesign-doc",
- "pilotdesign-epub",
- "pilotdesign-fonts",
- "pilotdesign-format",
- "pilotdesign-geom",
- "pilotdesign-idml",
- "pilotdesign-images",
- "pilotdesign-pdf",
- "pilotdesign-pptx",
- "pilotdesign-render",
- "pilotdesign-textimport",
- "pilotdesign-tools",
- "hayro-cmap",
- "hayro-interpret",
- "hayro-syntax",
- "kurbo",
- "log",
- "same-file",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.21",
- "unicode-segmentation",
- "wasm-bindgen-test",
- "zip 3.0.0",
-]
-
-[[package]]
-name = "pilotdesign-epub"
-version = "0.22.0"
-dependencies = [
- "craft-epub",
- "craft-mime",
- "pilotdesign-color",
- "pilotdesign-doc",
- "zip 3.0.0",
-]
-
-[[package]]
-name = "pilotdesign-fonts"
-version = "0.22.0"
-dependencies = [
- "core-text",
- "harfrust 0.13.3",
- "kurbo",
- "log",
- "skrifa 0.47.0",
- "unicode-bidi",
- "unicode-script",
-]
-
-[[package]]
-name = "pilotdesign-format"
-version = "0.22.0"
-dependencies = [
- "craft-designcraft-format",
- "pilotdesign-doc",
- "serde_json",
- "zip 3.0.0",
-]
-
-[[package]]
-name = "pilotdesign-geom"
-version = "0.22.0"
-dependencies = [
- "flo_curves",
- "kurbo",
- "proptest",
- "qrcodegen",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotdesign-idml"
-version = "0.22.0"
-dependencies = [
- "craft-file-formats",
- "craft-idml",
- "craft-xml",
- "pilotdesign-color",
- "pilotdesign-compose",
- "pilotdesign-doc",
- "pilotdesign-geom",
- "pilotdesign-images",
- "log",
- "thiserror 2.0.21",
- "zip 3.0.0",
-]
-
-[[package]]
-name = "pilotdesign-images"
-version = "0.22.0"
-dependencies = [
- "craft-cms",
- "craft-eps",
- "craft-file-formats",
- "craft-image-codecs",
- "craft-jpeg",
- "craft-ps",
- "craft-psd",
- "craft-svg",
- "pilotdesign-color",
- "pilotdesign-fonts",
- "flate2",
- "image",
- "log",
- "quick-xml 0.41.0",
- "skrifa 0.47.0",
- "tiff",
-]
-
-[[package]]
-name = "pilotdesign-mcp"
-version = "0.22.0"
-dependencies = [
- "craft-file-formats",
- "craft-mcp-server",
- "pilotdesign-engine",
- "pilotdesign-geom",
- "pilotdesign-render",
- "pilotdesign-tools",
- "image",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "pilotdesign-pdf"
-version = "0.22.0"
-dependencies = [
- "chrono",
- "craft-cms",
- "craft-image-codecs",
- "craft-pdf",
- "craft-prepress",
- "pilotdesign-color",
- "pilotdesign-compose",
- "pilotdesign-doc",
- "pilotdesign-fonts",
- "pilotdesign-geom",
- "pilotdesign-images",
- "flate2",
- "hayro-cmap",
- "hayro-interpret",
- "image",
- "kurbo",
- "log",
- "skrifa 0.47.0",
- "thiserror 2.0.21",
- "tiff",
-]
-
-[[package]]
-name = "pilotdesign-pptx"
-version = "0.22.0"
-dependencies = [
- "chrono",
- "craft-image-codecs",
- "craft-opc",
- "craft-pptx",
- "pilotdesign-color",
- "pilotdesign-compose",
- "pilotdesign-doc",
- "pilotdesign-fonts",
- "pilotdesign-geom",
- "pilotdesign-images",
- "image",
- "quick-xml 0.41.0",
- "skrifa 0.47.0",
- "thiserror 2.0.21",
- "zip 3.0.0",
-]
-
-[[package]]
-name = "pilotdesign-render"
-version = "0.22.0"
-dependencies = [
- "bytemuck",
- "craft-image-codecs",
- "craft-pdf",
- "pilotdesign-color",
- "pilotdesign-compose",
- "pilotdesign-doc",
- "pilotdesign-fonts",
- "pilotdesign-geom",
- "pilotdesign-images",
- "image",
- "log",
- "serde",
- "thiserror 2.0.21",
- "vello_common 0.2.0",
- "vello_cpu 0.2.0",
-]
-
-[[package]]
-name = "pilotdesign-textimport"
-version = "0.22.0"
-dependencies = [
- "craft-docx",
- "craft-file-formats",
- "craft-idml",
- "craft-rtf",
- "craft-wordmodel",
- "craft-xlsx",
- "pilotdesign-doc",
- "zip 3.0.0",
-]
-
-[[package]]
-name = "pilotdesign-tools"
-version = "0.22.0"
-dependencies = [
- "pilotdesign-color",
- "pilotdesign-compose",
- "pilotdesign-doc",
- "pilotdesign-geom",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "pilotdesign-ui-egui"
-version = "0.22.0"
-dependencies = [
- "craft-behavior",
- "craft-color-ui",
- "craft-dialogs",
- "craft-file-formats",
- "craft-host",
- "craft-keymap",
- "craft-menu",
- "craft-prepress",
- "craft-theme",
- "craft-ui",
- "craft-ui-panels",
- "craft-ui-shell",
- "craft-ui-widgets",
- "craft-update",
- "craft-window",
- "pilotdesign-color",
- "pilotdesign-compose",
- "pilotdesign-doc",
- "pilotdesign-engine",
- "pilotdesign-fonts",
- "pilotdesign-geom",
- "pilotdesign-idml",
- "pilotdesign-render",
- "pilotdesign-textimport",
- "pilotdesign-tools",
- "egui",
- "egui_extras",
- "egui_kittest",
- "log",
- "raw-window-handle",
- "serde",
- "serde_json",
- "tempfile",
- "toml",
- "unicode-bidi",
- "web-time",
- "zip 3.0.0",
-]
-
-[[package]]
-name = "pilotdesign-web"
-version = "0.22.0"
-dependencies = [
- "pilotdesign-engine",
- "pilotdesign-format",
- "pilotdesign-ui-egui",
- "eframe",
- "egui",
- "form_urlencoded",
- "js-sys",
- "log",
- "rfd",
- "serde_json",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
 name = "dify"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5978,6 +5586,398 @@ name = "pico-args"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5be167a7af36ee22fe3115051bc51f6e6c7054c9348e28deb4f49bd6f705a315"
+
+[[package]]
+name = "pilotdesign"
+version = "0.22.0"
+dependencies = [
+ "arboard",
+ "craft-nightly",
+ "craft-update",
+ "eframe",
+ "egui",
+ "fmv-macos-events",
+ "log",
+ "muda",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "pilotdesign-engine",
+ "pilotdesign-ui-egui",
+ "rfd",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "winit",
+ "winresource",
+ "winsafe",
+]
+
+[[package]]
+name = "pilotdesign-cli"
+version = "0.22.0"
+dependencies = [
+ "craft-file-formats",
+ "craft-image-codecs",
+ "image",
+ "pilotdesign-color",
+ "pilotdesign-compose",
+ "pilotdesign-doc",
+ "pilotdesign-engine",
+ "pilotdesign-format",
+ "pilotdesign-geom",
+ "pilotdesign-mcp",
+ "pilotdesign-pdf",
+ "pilotdesign-render",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotdesign-color"
+version = "0.22.0"
+dependencies = [
+ "craft-cms",
+ "kurbo",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotdesign-compose"
+version = "0.22.0"
+dependencies = [
+ "fancy-regex",
+ "hypher",
+ "log",
+ "miniz_oxide 0.8.9",
+ "pilotdesign-color",
+ "pilotdesign-doc",
+ "pilotdesign-fonts",
+ "pilotdesign-geom",
+ "proptest",
+ "regex",
+ "unicode-bidi",
+ "unicode-bidi-mirroring",
+ "unicode-script",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "pilotdesign-doc"
+version = "0.22.0"
+dependencies = [
+ "chrono",
+ "pilotdesign-color",
+ "pilotdesign-geom",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotdesign-engine"
+version = "0.22.0"
+dependencies = [
+ "caseless",
+ "craft-atomic",
+ "craft-csv",
+ "craft-docpath",
+ "craft-file-formats",
+ "craft-indd",
+ "craft-mime",
+ "craft-prepress",
+ "craft-print",
+ "craft-svg",
+ "craft-xml",
+ "hayro-cmap",
+ "hayro-interpret",
+ "hayro-syntax",
+ "kurbo",
+ "log",
+ "pilotdesign-color",
+ "pilotdesign-compose",
+ "pilotdesign-doc",
+ "pilotdesign-epub",
+ "pilotdesign-fonts",
+ "pilotdesign-format",
+ "pilotdesign-geom",
+ "pilotdesign-idml",
+ "pilotdesign-images",
+ "pilotdesign-pdf",
+ "pilotdesign-pptx",
+ "pilotdesign-render",
+ "pilotdesign-textimport",
+ "pilotdesign-tools",
+ "same-file",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+ "unicode-segmentation",
+ "wasm-bindgen-test",
+ "zip 3.0.0",
+]
+
+[[package]]
+name = "pilotdesign-epub"
+version = "0.22.0"
+dependencies = [
+ "craft-epub",
+ "craft-mime",
+ "pilotdesign-color",
+ "pilotdesign-doc",
+ "zip 3.0.0",
+]
+
+[[package]]
+name = "pilotdesign-fonts"
+version = "0.22.0"
+dependencies = [
+ "core-text",
+ "harfrust 0.13.3",
+ "kurbo",
+ "log",
+ "skrifa 0.47.0",
+ "unicode-bidi",
+ "unicode-script",
+]
+
+[[package]]
+name = "pilotdesign-format"
+version = "0.22.0"
+dependencies = [
+ "craft-designcraft-format",
+ "pilotdesign-doc",
+ "serde_json",
+ "zip 3.0.0",
+]
+
+[[package]]
+name = "pilotdesign-geom"
+version = "0.22.0"
+dependencies = [
+ "flo_curves",
+ "kurbo",
+ "proptest",
+ "qrcodegen",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotdesign-idml"
+version = "0.22.0"
+dependencies = [
+ "craft-file-formats",
+ "craft-idml",
+ "craft-xml",
+ "log",
+ "pilotdesign-color",
+ "pilotdesign-compose",
+ "pilotdesign-doc",
+ "pilotdesign-geom",
+ "pilotdesign-images",
+ "thiserror 2.0.21",
+ "zip 3.0.0",
+]
+
+[[package]]
+name = "pilotdesign-images"
+version = "0.22.0"
+dependencies = [
+ "craft-cms",
+ "craft-eps",
+ "craft-file-formats",
+ "craft-image-codecs",
+ "craft-jpeg",
+ "craft-ps",
+ "craft-psd",
+ "craft-svg",
+ "flate2",
+ "image",
+ "log",
+ "pilotdesign-color",
+ "pilotdesign-fonts",
+ "quick-xml 0.41.0",
+ "skrifa 0.47.0",
+ "tiff",
+]
+
+[[package]]
+name = "pilotdesign-mcp"
+version = "0.22.0"
+dependencies = [
+ "craft-file-formats",
+ "craft-mcp-server",
+ "image",
+ "log",
+ "pilotdesign-engine",
+ "pilotdesign-geom",
+ "pilotdesign-render",
+ "pilotdesign-tools",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotdesign-pdf"
+version = "0.22.0"
+dependencies = [
+ "chrono",
+ "craft-cms",
+ "craft-image-codecs",
+ "craft-pdf",
+ "craft-prepress",
+ "flate2",
+ "hayro-cmap",
+ "hayro-interpret",
+ "image",
+ "kurbo",
+ "log",
+ "pilotdesign-color",
+ "pilotdesign-compose",
+ "pilotdesign-doc",
+ "pilotdesign-fonts",
+ "pilotdesign-geom",
+ "pilotdesign-images",
+ "skrifa 0.47.0",
+ "thiserror 2.0.21",
+ "tiff",
+]
+
+[[package]]
+name = "pilotdesign-pptx"
+version = "0.22.0"
+dependencies = [
+ "chrono",
+ "craft-image-codecs",
+ "craft-opc",
+ "craft-pptx",
+ "image",
+ "pilotdesign-color",
+ "pilotdesign-compose",
+ "pilotdesign-doc",
+ "pilotdesign-fonts",
+ "pilotdesign-geom",
+ "pilotdesign-images",
+ "quick-xml 0.41.0",
+ "skrifa 0.47.0",
+ "thiserror 2.0.21",
+ "zip 3.0.0",
+]
+
+[[package]]
+name = "pilotdesign-render"
+version = "0.22.0"
+dependencies = [
+ "bytemuck",
+ "craft-image-codecs",
+ "craft-pdf",
+ "image",
+ "log",
+ "pilotdesign-color",
+ "pilotdesign-compose",
+ "pilotdesign-doc",
+ "pilotdesign-fonts",
+ "pilotdesign-geom",
+ "pilotdesign-images",
+ "serde",
+ "thiserror 2.0.21",
+ "vello_common 0.2.0",
+ "vello_cpu 0.2.0",
+]
+
+[[package]]
+name = "pilotdesign-textimport"
+version = "0.22.0"
+dependencies = [
+ "craft-docx",
+ "craft-file-formats",
+ "craft-idml",
+ "craft-rtf",
+ "craft-wordmodel",
+ "craft-xlsx",
+ "pilotdesign-doc",
+ "zip 3.0.0",
+]
+
+[[package]]
+name = "pilotdesign-tools"
+version = "0.22.0"
+dependencies = [
+ "pilotdesign-color",
+ "pilotdesign-compose",
+ "pilotdesign-doc",
+ "pilotdesign-geom",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotdesign-ui-egui"
+version = "0.22.0"
+dependencies = [
+ "craft-behavior",
+ "craft-color-ui",
+ "craft-dialogs",
+ "craft-file-formats",
+ "craft-host",
+ "craft-keymap",
+ "craft-menu",
+ "craft-prepress",
+ "craft-theme",
+ "craft-ui",
+ "craft-ui-panels",
+ "craft-ui-shell",
+ "craft-ui-widgets",
+ "craft-update",
+ "craft-window",
+ "egui",
+ "egui_extras",
+ "egui_kittest",
+ "log",
+ "pilotdesign-color",
+ "pilotdesign-compose",
+ "pilotdesign-doc",
+ "pilotdesign-engine",
+ "pilotdesign-fonts",
+ "pilotdesign-geom",
+ "pilotdesign-idml",
+ "pilotdesign-render",
+ "pilotdesign-textimport",
+ "pilotdesign-tools",
+ "raw-window-handle",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "toml",
+ "unicode-bidi",
+ "web-time",
+ "zip 3.0.0",
+]
+
+[[package]]
+name = "pilotdesign-web"
+version = "0.22.0"
+dependencies = [
+ "eframe",
+ "egui",
+ "form_urlencoded",
+ "js-sys",
+ "log",
+ "pilotdesign-engine",
+ "pilotdesign-format",
+ "pilotdesign-ui-egui",
+ "rfd",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
 
 [[package]]
 name = "pin-project"
