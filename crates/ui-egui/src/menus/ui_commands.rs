@@ -417,12 +417,6 @@ pub const UI_COMMANDS: &[(&str, &str, Option<&str>, &str)] = &[
         "{on?: bool, at?: [x, y] (points from the canvas's top-left)} — the Contextual Task Bar stays where it is (or at `at`) instead of following the selection; with neither, toggles",
     ),
     ("window.taskBarReset", "Reset Bar Position", None, "{} — the Contextual Task Bar follows the selection again, under it"),
-    ("help.discord", "Join the DeskPilot Discord…", None, "{} — opens https://github.com/storytold in the browser"),
-    ("help.appPage", "PilotDesign Website…", None, "{} — opens https://github.com/storytold/designcraft"),
-    ("help.github", "PilotDesign on GitHub…", None, "{} — opens https://github.com/storytold/designcraft"),
-    ("help.issues", "Report an Issue…", None, "{} — opens the GitHub issue tracker"),
-    ("help.website", "DeskPilot Website…", None, "{} — opens https://github.com/storytold"),
-    ("help.app", "DeskPilot App Page…", None, "{app} — opens https://github.com/storytold (e.g. pilotphoto)"),
     (
         "help.about",
         "About PilotDesign",

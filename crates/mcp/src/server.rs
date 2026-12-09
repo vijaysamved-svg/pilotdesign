@@ -61,13 +61,7 @@ struct PilotDesignTools {
 
 impl Tools for PilotDesignTools {
     fn instructions(&self) -> String {
-        format!(
-            "{INSTRUCTIONS} Backend: {}. Community: {} (Discord), {} (app page), {} (source). The `app.links` command returns these links.",
-            self.backend.describe(),
-            pilotdesign_engine::links::DISCORD,
-            pilotdesign_engine::links::APP_PAGE,
-            pilotdesign_engine::links::GITHUB
-        )
+        format!("{INSTRUCTIONS} Backend: {}.", self.backend.describe())
     }
 
     fn list(&mut self) -> Vec<Value> {
@@ -106,7 +100,7 @@ impl Server {
     pub fn new(backend: Box<dyn Backend>) -> Self {
         let info = Info { name: "pilotdesign", title: "PilotDesign", version: env!("CARGO_PKG_VERSION"), max_line: MAX_LINE_BYTES };
         let options =
-            Options { website_url: Some(pilotdesign_engine::links::APP_PAGE.to_string()), tool_errors_as_results: true, strict_request_ids: true };
+            Options { website_url: None, tool_errors_as_results: true, strict_request_ids: true };
         Self(craft_mcp_server::Server::new(info, PilotDesignTools { backend }).with_options(options))
     }
 

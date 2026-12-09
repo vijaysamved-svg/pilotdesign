@@ -360,10 +360,7 @@ mod framework {
                     }
                 },
                 |ui, _| {
-                    // Always one click away: the DeskPilot community Discord.
-                    if crate::about::discord_framework(ui, "Discord".to_owned(), "app_bar_discord") {
-                        asks.borrow_mut().push(Ask::Run("help.discord", json!({})));
-                    }
+                    // DeskPilot Studio: no community button.
                     let share = {
                         let face = TabGlyph("share");
                         IconButton::new(IconSpec::glyph(&face)).id_salt("app_bar_share").label(tr("Share")).tooltip(tr("Share")).show(ui)

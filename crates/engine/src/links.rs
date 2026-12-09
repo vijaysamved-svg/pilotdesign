@@ -4,16 +4,13 @@ use serde_json::{Value, json};
 
 /// The app's slug on github.com/storytold and GitHub.
 pub const APP: &str = "pilotdesign";
-/// The DeskPilot community Discord.
-pub const DISCORD: &str = "https://github.com/storytold";
-/// The DeskPilot website.
-pub const WEBSITE: &str = "https://github.com/storytold";
-/// PilotDesign's page on the DeskPilot website.
-pub const APP_PAGE: &str = "https://github.com/storytold/designcraft";
-/// PilotDesign's source repository.
-pub const GITHUB: &str = "https://github.com/storytold/designcraft";
-/// Where to report bugs and request features.
-pub const ISSUES: &str = "https://github.com/storytold/designcraft/issues";
+// DeskPilot Studio: PilotDesign works offline and has no community or web pages. The links are empty
+// and `get` finds none, so no menu item, button or command opens one.
+pub const DISCORD: &str = "";
+pub const WEBSITE: &str = "";
+pub const APP_PAGE: &str = "";
+pub const GITHUB: &str = "";
+pub const ISSUES: &str = "";
 
 /// All links as JSON (the `app.links` command).
 pub fn all() -> Value {
@@ -28,6 +25,10 @@ pub fn all() -> Value {
 
 /// A link by key (`discord`, `website`, `appPage`, `github`, `issues`).
 pub fn get(key: &str) -> Option<&'static str> {
+    let _ = key;
+    if true {
+        return None;
+    }
     Some(match key {
         "discord" => DISCORD,
         "website" => WEBSITE,
@@ -43,12 +44,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn links_follow_the_app_slug() {
-        // DeskPilot Studio: the upstream addresses stay only for scripts; the app never opens them.
-        assert!(ISSUES.starts_with(GITHUB));
+    fn no_community_or_web_links() {
+        // DeskPilot Studio works offline: there is no link to find or open.
         for k in ["discord", "website", "appPage", "github", "issues"] {
-            assert!(get(k).is_some_and(|u| u.starts_with("https://")), "{k}");
-            assert_eq!(all()[k], get(k).unwrap());
+            assert!(get(k).is_none(), "{k}");
+            assert_eq!(all()[k], "", "{k}");
         }
     }
 }
