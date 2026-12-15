@@ -13,8 +13,8 @@
 
     <Icon Id="PilotdesignIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="PilotdesignIcon.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/storytold/designcraft" />
-    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/storytold/designcraft" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/vijaysamved-svg/pilotdesign" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/vijaysamved-svg/pilotdesign" />
     <Property Id="ARPHELPLINK" Value="https://github.com/storytold" />
 
     <!-- Shared native setup UI, including install/uninstall completion. -->

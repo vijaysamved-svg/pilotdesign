@@ -242,7 +242,7 @@ class TrustedSourcePreparation(unittest.TestCase):
         self.assertNotRegex(dispatch, r"\bsecrets\b")
         self.assertIn("refs/heads/nightly-signer", dispatch)
         self.assertIn(
-            "https://api.github.com/repos/storytold/pilotdesign/actions/workflows/nightly-sign.yml/dispatches",
+            "https://api.github.com/repos/vijaysamved-svg/pilotdesign/actions/workflows/nightly-sign.yml/dispatches",
             dispatch,
         )
         self.assertIn("producer.get('event') == 'schedule'", dispatch)
@@ -367,16 +367,16 @@ class NightlyEnabledCallers(unittest.TestCase):
 
     GUARDS = {
         "nightly.yml": (
-            "github.repository == 'storytold/pilotdesign' && github.ref == 'refs/heads/main' && "
+            "github.repository == 'vijaysamved-svg/pilotdesign' && github.ref == 'refs/heads/main' && "
             "github.ref_type == 'branch' && (github.event_name == 'schedule' || "
             "github.event_name == 'workflow_dispatch')"
         ),
         "nightly-sign.yml": (
-            "github.repository == 'storytold/pilotdesign' && github.event_name == 'workflow_dispatch' && "
+            "github.repository == 'vijaysamved-svg/pilotdesign' && github.event_name == 'workflow_dispatch' && "
             "github.ref == 'refs/heads/" + SIGNER_BRANCH + "' && github.ref_type == 'branch'"
         ),
         "nightly-dispatch.yml": (
-            "github.repository == 'storytold/pilotdesign' && github.event_name == 'workflow_run'"
+            "github.repository == 'vijaysamved-svg/pilotdesign' && github.event_name == 'workflow_run'"
         ),
     }
 
@@ -447,7 +447,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
         }
         self.assertEqual(set(self.policy), expected)
         self.assertEqual(self.policy["schema"], "craft-nightly-release-policy/v3")
-        self.assertEqual(self.policy["repository"], "storytold/pilotdesign")
+        self.assertEqual(self.policy["repository"], "vijaysamved-svg/pilotdesign")
         self.assertEqual(self.policy["release_branch"], SIGNER_BRANCH, "the signer runs on its dedicated branch")
         # Both read from the GitHub API (the repository and nightly.yml's registration on main).
         for key in ("repository_id", "producer_workflow_id"):
@@ -488,7 +488,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
             {"schema", "epoch", "repository", "branch", "required_workflows", "sonar"},
         )
         self.assertEqual(candidate["schema"], "craft-nightly-candidate-policy/v3")
-        self.assertEqual((candidate["repository"], candidate["branch"]), ("storytold/pilotdesign", "main"))
+        self.assertEqual((candidate["repository"], candidate["branch"]), ("vijaysamved-svg/pilotdesign", "main"))
         self.assertTrue(isinstance(candidate["epoch"], str) and 0 < len(candidate["epoch"]) <= 128)
         rows = candidate["required_workflows"]
         self.assertTrue(rows)

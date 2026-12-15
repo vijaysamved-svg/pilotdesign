@@ -14,7 +14,7 @@ section: graphics
 priority: optional
 maintainer: ${PILOTDESIGN_MAINTAINER}
 vendor: Learning Machines LLC
-homepage: https://github.com/storytold/designcraft
+homepage: https://github.com/vijaysamved-svg/pilotdesign
 license: MIT OR Apache-2.0
 description: |-
   Open-source, native page layout and publishing that works the way InDesign users expect.

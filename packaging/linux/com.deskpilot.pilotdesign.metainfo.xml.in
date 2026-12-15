@@ -18,10 +18,10 @@
   <launchable type="desktop-id">com.deskpilot.pilotdesign.desktop</launchable>
   <icon type="stock">com.deskpilot.pilotdesign</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
-  <url type="homepage">https://github.com/storytold/designcraft</url>
-  <url type="bugtracker">https://github.com/storytold/designcraft/issues</url>
-  <url type="help">https://github.com/storytold/designcraft</url>
-  <url type="contact">https://github.com/storytold</url>
+  <url type="homepage">https://github.com/vijaysamved-svg/pilotdesign</url>
+  <url type="bugtracker">https://github.com/vijaysamved-svg/pilotdesign/issues</url>
+  <url type="help">https://github.com/vijaysamved-svg/pilotdesign</url>
+  <url type="contact">https://github.com/vijaysamved-svg</url>
   <categories>
     <category>Graphics</category>
     <category>RasterGraphics</category>
@@ -36,7 +36,7 @@
   <screenshots>
     <screenshot type="default">
       <caption>Magazine spread with threaded text frames and layout properties</caption>
-      <image type="source" width="1600" height="1000">https://raw.githubusercontent.com/storytold/pilotdesign/main/docs/images/ui-spread.png</image>
+      <image type="source" width="1600" height="1000">https://raw.githubusercontent.com/vijaysamved-svg/pilotdesign/main/docs/images/ui-spread.png</image>
     </screenshot>
   </screenshots>
   <branding>

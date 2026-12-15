@@ -8,7 +8,7 @@ jobs:
   relock:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - name: Update the lock file only where Cargo.toml changed
         run: cargo metadata --format-version 1 > NUL

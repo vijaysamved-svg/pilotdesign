@@ -12,7 +12,7 @@ human approval after the exact contents and validation are shown. The contributo
 preference remains username-only (`@skylartaylor`); do not add display or real names or any
 agent/model/tool attribution.
 
-This plan covers only `storytold/pilotdesign`. It records the work needed to move the
+This plan covers only `vijaysamved-svg/pilotdesign`. It records the work needed to move the
 PilotDesign desktop, web and UI crates from the current coherent 0.36.2 dependency set to
 egui 0.37.0, the final reviewed suite fork and the matching final reviewed winit revision.
 Shared-library work remains in `storytold/craft-libs`; this plan consumes it but does not
@@ -1284,7 +1284,7 @@ validation, and an upstream status may have changed since the snapshot.
 
 The user clarified that reviewed plans remain local and implementation proceeds before publication. The earlier requirement to publish/land this plan first is superseded; pushes and PR publication still require explicit approval.
 
-Canonical `storytold/pilotdesign` `main` now resolves to `2e36dcf909627c8f0e5662fe6b4825b1c1c24420`. The owned checkout was fast-forwarded to this revision. Earlier baseline SHAs and line anchors above are retained as historical review evidence; use this new revision and its exact lockfile for current-main integration and paired measurements. The original refs remain reachable.
+Canonical `vijaysamved-svg/pilotdesign` `main` now resolves to `2e36dcf909627c8f0e5662fe6b4825b1c1c24420`. The owned checkout was fast-forwarded to this revision. Earlier baseline SHAs and line anchors above are retained as historical review evidence; use this new revision and its exact lockfile for current-main integration and paired measurements. The original refs remain reachable.
 
 Preserve browser page zoom and canvas touch-action:none alongside packaging fixes.
 
