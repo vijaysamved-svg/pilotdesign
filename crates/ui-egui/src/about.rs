@@ -1,17 +1,15 @@
 //! Help › About PilotDesign: tabs About · Contributors · Models. About is the splash with the
-//! DeskPilot mark, version, and community links (Discord first and largest), plus the other DeskPilot
+//! DeskPilot mark and version, plus the other DeskPilot
 //! apps; Contributors and Models are the compiled-in credits (`crate::credits`).
 
 use pilotdesign_engine::links;
-use egui::{Color32, Rect, Stroke, pos2, vec2};
+use egui::{Color32, Rect, pos2, vec2};
 use serde_json::json;
 
 use crate::DesignApp;
 
 /// DeskPilot brand blue (from `docs/brand/deskpilot-mark.svg`).
 pub const BRAND: Color32 = Color32::from_rgb(0x4e, 0x7b, 0xfb);
-/// Discord's brand colour, used for the "Join our Discord" buttons (colour only; no Discord artwork).
-pub const DISCORD: Color32 = Color32::from_rgb(0x58, 0x65, 0xf2);
 
 /// The DeskPilot mark outline (viewBox -10 -19.42 136.34 136.34), from `docs/brand/deskpilot-mark.svg`.
 const MARK_PATH: &str = "M104.28,49.49L81.55,0h-31.23l-3.17,4.76L14.75,53.63,0,75.85l21.55,21.55,63.79-36.94,16.99,37.04,14.01-21.74-12.06-26.27ZM32.89,65.66l32.42-48.87,10.91,23.77-43.32,25.09Z";
@@ -59,22 +57,6 @@ pub fn paint_mark_in(ctx: &egui::Context, painter: &egui::Painter, rect: Rect, c
     painter.image(tex.id(), r, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
 }
 
-/// A speech-bubble glyph (drawn in code) for Discord buttons.
-pub fn paint_chat_icon(p: &egui::Painter, c: egui::Pos2, s: f32, color: Color32) {
-    let body = Rect::from_center_size(c - vec2(0.0, s * 0.06), vec2(s, s * 0.72));
-    p.rect_filled(body, s * 0.24, color);
-    let tail = vec![
-        pos2(body.left() + s * 0.22, body.bottom() - 1.0),
-        pos2(body.left() + s * 0.12, body.bottom() + s * 0.24),
-        pos2(body.left() + s * 0.44, body.bottom() - 1.0),
-    ];
-    p.add(egui::Shape::convex_polygon(tail, color, Stroke::NONE));
-    let eye = s * 0.09;
-    let bg = if color.r() as u32 + color.g() as u32 + color.b() as u32 > 380 { DISCORD } else { Color32::WHITE };
-    p.circle_filled(body.center() - vec2(s * 0.18, 0.0), eye, bg);
-    p.circle_filled(body.center() + vec2(s * 0.18, 0.0), eye, bg);
-}
-
 pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
     if !app.ui.about {
         return;
@@ -84,7 +66,7 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
 
 /// Help › About on the framework: a dialog with its three tabs, the same links, commands and credits.
 mod framework {
-    use super::{ABOUT_TABS, BRAND, DesignApp, SIBLINGS, json, links, paint_chat_icon, paint_mark_in};
+    use super::{ABOUT_TABS, BRAND, DesignApp, SIBLINGS, json, links, paint_mark_in};
     use craft_ui_panels::dialog::Dialog as FrameworkDialog;
     use craft_ui_panels::sections::{DialogRole, FooterButton};
     use craft_ui_widgets::buttons::{Button, Link};
@@ -93,38 +75,8 @@ mod framework {
     use craft_ui_widgets::display::{Divider, Picture, PictureSize, Shade, Text};
     use craft_ui_widgets::layout_components::{Row, Stack};
     use craft_ui_widgets::list::{ThumbAspect, ThumbSize};
-    use craft_ui_widgets::primitives::IconSpec;
     use craft_ui_widgets::runtime::overlay::Backdrop;
-    use craft_ui_widgets::style::{TypeRole, Variant};
-
-    /// The speech bubble of the Discord buttons.
-    #[derive(craft_ui::contract::MemoProps)]
-    struct Chat;
-
-    impl craft_ui_widgets::primitives::Glyph for Chat {
-        fn paint(
-            &self,
-            painter: &egui::Painter,
-            _tokens: &craft_ui_widgets::style::UiTokens,
-            rect: egui::Rect,
-            color: egui::Color32,
-            _mirrored: bool,
-        ) {
-            paint_chat_icon(painter, rect.center(), rect.width().min(rect.height()), color);
-        }
-    }
-
-    /// The Join our Discord button: the accent button with the speech bubble before its label; whether it was clicked.
-    pub fn discord_button(ui: &mut egui::Ui, label: String, salt: &str) -> bool {
-        let face = Chat;
-        Button::new(label)
-            .id_salt(salt.to_owned())
-            .variant(Variant::PRIMARY)
-            .icon(IconSpec::glyph(&face))
-            .tooltip(links::DISCORD.to_owned())
-            .show(ui)
-            .clicked()
-    }
+    use craft_ui_widgets::style::TypeRole;
 
     pub(super) fn show(app: &mut DesignApp, ctx: &egui::Context) {
         let lang = app.ui.language.clone();
@@ -191,16 +143,8 @@ mod framework {
         }
         Text::new(tr("Page layout for print and screen — fast, open and scriptable.")).sizing(Sizing::FillWidth).show(ui);
         Text::new(tr("Part of the DeskPilot suite of open creative tools.")).shade(Shade::Muted).sizing(Sizing::FillWidth).show(ui);
-        // DeskPilot Studio: no Discord card or web links.
+        // DeskPilot Studio: no web links.
         if false {
-        if discord_button(ui, tr("Join the DeskPilot Discord"), "about_discord") {
-            *open = Some("discord");
-        }
-        Text::new(tr("discord.gg/deskpilot — help, feedback and show-and-tell"))
-            .role(TypeRole::Caption)
-            .shade(Shade::Muted)
-            .sizing(Sizing::FillWidth)
-            .show(ui);
         Row::new().id_salt("about_links").wrap(true).show(ui, |ui, _| {
             for (text, key) in [("PilotDesign page", "appPage"), ("GitHub", "github"), ("github.com/storytold", "website"), ("Report an issue", "issues")]
             {
@@ -225,11 +169,4 @@ mod framework {
         }
         Text::new(tr("Open source. No telemetry.")).role(TypeRole::Caption).shade(Shade::Muted).sizing(Sizing::FillWidth).show(ui);
     }
-}
-
-/// The Join our Discord button as a framework component (see [`framework::discord_button`]).
-pub fn discord_framework(ui: &mut egui::Ui, label: String, salt: &str) -> bool {
-    // DeskPilot Studio: no Discord button.
-    let _ = (ui, label, salt);
-    false
 }

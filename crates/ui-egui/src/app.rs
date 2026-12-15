@@ -362,8 +362,8 @@ impl DesignApp {
             chrome::resize_borders(self, ui);
         }
         for url in std::mem::take(&mut self.ui.pending_urls) {
-            if url.contains("github.com/storytold") || url.contains("discord") {
-                continue; // DeskPilot Studio: upstream pages and community links never open
+            if url.contains("github.com/storytold") {
+                continue; // DeskPilot Studio: upstream pages never open
             }
             ctx.open_url(egui::OpenUrl::new_tab(url));
         }

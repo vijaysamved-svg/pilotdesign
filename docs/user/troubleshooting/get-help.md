@@ -5,7 +5,7 @@ order: 20
 verified: 0.7.1
 ---
 
-Post in the [issue tracker](https://github.com/storytold/designcraft/issues) or in [Discord](https://github.com/storytold), and attach the log file. The log is the most useful thing you can send after a crash.
+Post in the [issue tracker](https://github.com/storytold/designcraft/issues), and attach the log file. The log is the most useful thing you can send after a crash.
 
 ## What to include
 

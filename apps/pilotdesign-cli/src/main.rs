@@ -18,7 +18,7 @@
 //!                                      # file's own GTS_PDFXVersion)
 //! pilotdesign-cli thumbnail FILE.designcraft OUT.png [SIZE]   # the file's first-page preview, fitted to SIZE
 //!                                      # (the freedesktop thumbnailer for Linux file managers)
-//! pilotdesign-cli links                   # Discord, website, app page and GitHub links
+//! pilotdesign-cli links                   # website, app page and GitHub links
 //! pilotdesign-cli --version               # print the version
 //! ```
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
@@ -77,16 +77,6 @@ Options:
 
 Prints {"completed": n, "results": [...]}, plus failedIndex / failedCommand / error and a
 non-zero exit when a step fails."#;
-
-/// The links line under the usage block.
-fn usage_footer() -> String {
-    format!(
-        "\nCommunity: {}  ·  {}  ·  {}",
-        pilotdesign_engine::links::DISCORD,
-        pilotdesign_engine::links::APP_PAGE,
-        pilotdesign_engine::links::GITHUB
-    )
-}
 
 /// stdout went away. A reader that stopped early (a closed pipe) ends the program quietly, as
 /// ripgrep does; any other write error is reported.
@@ -225,20 +215,18 @@ fn main() -> ExitCode {
         Some("validate-pdf") => report(validate_pdf(args.get(1..).unwrap_or_default())),
         Some("thumbnail") => report(thumbnail(&args[1..])),
         Some("links") => {
-            use pilotdesign_engine::links::{APP_PAGE, DISCORD, GITHUB, ISSUES, WEBSITE};
-            outln!("Discord   {DISCORD}\nWebsite   {WEBSITE}\nApp page  {APP_PAGE}\nGitHub    {GITHUB}\nIssues    {ISSUES}");
+            use pilotdesign_engine::links::{APP_PAGE, GITHUB, ISSUES, WEBSITE};
+            outln!("Website   {WEBSITE}\nApp page  {APP_PAGE}\nGitHub    {GITHUB}\nIssues    {ISSUES}");
             ExitCode::SUCCESS
         }
         // Asking for help is not an error: it goes to stdout and succeeds. An unknown command
         // still prints the same usage to stderr and fails.
         Some("--help" | "-h" | "help") => {
             outln!("{USAGE}");
-            outln!("{}", usage_footer());
             ExitCode::SUCCESS
         }
         _ => {
             eprintln!("{USAGE}");
-            eprintln!("{}", usage_footer());
             ExitCode::FAILURE
         }
     }

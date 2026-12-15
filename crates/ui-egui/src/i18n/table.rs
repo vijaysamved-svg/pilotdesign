@@ -2404,16 +2404,6 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
         "Interface Color Theme",
         ["Interface Color Theme", "Thème de couleur de l'interface", "Interface Color Theme", "Interface Color Theme", "界面颜色主题"],
     ),
-    (
-        "Join the DeskPilot Discord…",
-        [
-            "Join the DeskPilot Discord…",
-            "Rejoindre le Discord d'DeskPilot…",
-            "Join the DeskPilot Discord…",
-            "Join the DeskPilot Discord…",
-            "加入 DeskPilot Discord…",
-        ],
-    ),
     ("Last Object Below", ["Last Object Below", "Dernier objet en dessous", "Last Object Below", "Last Object Below", "下方最后一个对象"]),
     ("Library Contents", ["Library Contents", "Contenu de la bibliothèque", "Library Contents", "Library Contents", "库内容"]),
     ("Library Items", ["Library Items", "Éléments de la bibliothèque", "Library Items", "Library Items", "库项目"]),
@@ -3430,16 +3420,6 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
         ],
     ),
     (
-        "discord.gg/deskpilot — help, feedback and show-and-tell",
-        [
-            "discord.gg/deskpilot — help, feedback and show-and-tell",
-            "discord.gg/deskpilot : aide, retours et présentation de vos créations",
-            "discord.gg/deskpilot — help, feedback and show-and-tell",
-            "discord.gg/deskpilot — help, feedback and show-and-tell",
-            "discord.gg/deskpilot — 帮助、反馈和展示",
-        ],
-    ),
-    (
         "⌥-click clears overrides",
         ["⌥-click clears overrides", "⌥-clic efface les remplacements", "⌥-click clears overrides", "⌥-click clears overrides", "⌥-单击清除覆盖"],
     ),
@@ -4382,7 +4362,6 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
         "Include Stroke Weight",
         ["Include Stroke Weight", "Inclure l'épaisseur du contour", "Include Stroke Weight", "Include Stroke Weight", "包含描边粗细"],
     ),
-    ("Join our Discord", ["Join our Discord", "Rejoindre notre Discord", "Join our Discord", "Join our Discord", "加入我们的 Discord 社区"]),
     ("Keep Violations", ["Keep Violations", "Infractions d'enchaînement", "Keep Violations", "Keep Violations", "保持选项违规"]),
     (
         "Overprint [Black] Swatch at 100%",

@@ -24,7 +24,7 @@ struct SearchState {
     previous_focus: Option<egui::Id>,
 }
 
-/// Lay out the application bar: the shell's title bar with the menus, the command search and the workspace, Share and Discord controls.
+/// Lay out the application bar: the shell's title bar with the menus, the command search and the workspace and Share controls.
 pub fn app_bar(app: &mut DesignApp, ui: &mut egui::Ui) {
     framework::app_bar(app, ui);
 }
@@ -57,7 +57,7 @@ pub(crate) fn resize_borders(app: &mut DesignApp, ui: &mut egui::Ui) {
 }
 
 /// The application bar on the framework: the shell's title bar (the window's move band, caption buttons and the room for the
-/// traffic lights follow the window's frame), the menu bar, and the command search, workspace menu, Share and Discord
+/// traffic lights follow the window's frame), the menu bar, and the command search, workspace menu and Share
 /// buttons, with the same commands.
 mod framework {
     use super::{DesignApp, SearchState, json, search_id};

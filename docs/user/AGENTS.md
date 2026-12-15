@@ -7,7 +7,7 @@ Renaming a file breaks links, so add the old path to `redirect_from` when you re
 
 ## Who reads this
 
-Artists and designers using PilotDesign, Discord mods answering them, and AI assistants looking things up for
+Artists and designers using PilotDesign, and AI assistants looking things up for
 either. Write for an artist, not a developer.
 
 ## Page rules
@@ -22,7 +22,7 @@ either. Write for an artist, not a developer.
 - Name UI labels exactly as the app shows them, in **bold**.
 - Document Windows 11 only. Do not name older Windows versions.
 - Troubleshooting pages: `## Symptoms`, `## Fix`, `## Why this happens` (optional),
-  `## Still stuck?` (link the issue tracker or Discord).
+  `## Still stuck?` (link the issue tracker).
 
 ## Frontmatter
 

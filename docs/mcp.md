@@ -316,6 +316,6 @@ key        {"key": "Enter"}
 key        {"key": "Escape"}
 ```
 
-## Community links
+## Project links
 
-`app.links` returns the DeskPilot Discord (https://github.com/storytold), the website (https://github.com/storytold), PilotDesign's app page (https://github.com/storytold/designcraft), its GitHub repository (https://github.com/storytold/designcraft) and the issue tracker. In the running app, the UI commands `help.discord`, `help.appPage`, `help.github`, `help.issues`, `help.website`, `help.app {app}` open them in the browser and `help.about {tab?}` shows the About window (tabs `about`, `contributors`, `models`). The server's `serverInfo.websiteUrl` is the app page.
+`app.links` returns the website (https://github.com/storytold), PilotDesign's app page (https://github.com/storytold/designcraft), its GitHub repository (https://github.com/storytold/designcraft) and the issue tracker. In the running app, the UI commands `help.appPage`, `help.github`, `help.issues`, `help.website`, `help.app {app}` open them in the browser and `help.about {tab?}` shows the About window (tabs `about`, `contributors`, `models`). The server's `serverInfo.websiteUrl` is the app page.
