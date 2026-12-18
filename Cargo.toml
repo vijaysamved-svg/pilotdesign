@@ -174,7 +174,7 @@ debug = 0
 # Opt-in cancelable macOS termination on the pinned winit 0.30 line.
 [patch.crates-io]
 krilla = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "270596396c13d7df4e49d1ba655de96c1a42aeec", version = "=0.8.2" }
-winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+winit = { git = "https://github.com/vijaysamved-svg/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
 # The hayro crates from craft-libs' vendor/ directory (pilotpdf's, plus the plate mode and decode
 # limits craft-pdf and craft-prepress need); same revision as craft-pdf.
 hayro = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "270596396c13d7df4e49d1ba655de96c1a42aeec", version = "=0.7.1" }
@@ -186,20 +186,20 @@ hayro-postscript = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev 
 linesweeper = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "270596396c13d7df4e49d1ba655de96c1a42aeec" }
 vello_common = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "270596396c13d7df4e49d1ba655de96c1a42aeec" }
 vello_cpu = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "270596396c13d7df4e49d1ba655de96c1a42aeec" }
-ecolor = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-emath = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-epaint = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-egui = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-egui-winit = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-egui_glow = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-egui_extras = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-eframe = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
-egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+ecolor = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+emath = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+epaint = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+epaint_default_fonts = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui-winit = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui-wgpu = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui_glow = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui_extras = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui_kittest = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui_system_font_provider = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+eframe = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui_demo_lib = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui_inspection = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
 
 # Upstream parts this app uses (storytold/filmcraft, vectorcraft, egui) ask for storytold/craft-libs themselves:
 # they get our fork too, at the branded copy of the same version, so there is one copy of each library.
