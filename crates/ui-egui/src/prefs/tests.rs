@@ -8,7 +8,7 @@ fn populated() -> UiState {
     app.run("window.panel.move", json!({"panel":"swatches", "anchor":"layers", "zone":"top"})).unwrap();
     app.run("window.panel.close", json!({"panel":"properties"})).unwrap();
     app.ui.ui_scale = 1.5;
-    app.ui.language = "ja".into();
+    app.ui.language = "de".into();
     app.ui.custom_workspaces = vec![
         SavedWorkspace { name: "Print".into(), docking: app.ui.docking.clone(), docking_hidden: app.ui.docking_hidden.clone(), ..Default::default() },
         SavedWorkspace { name: "Proof".into(), docking: app.ui.docking.clone(), ..Default::default() },

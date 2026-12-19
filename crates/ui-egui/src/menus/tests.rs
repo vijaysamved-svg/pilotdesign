@@ -844,9 +844,9 @@ fn interface_language_switches_and_validates() {
     assert_eq!(app.ui.language, "de");
     app.ui.dialog = None;
 
-    run_ui(&mut app, "app.language", &json!({"lang": "zh"})).unwrap().unwrap();
-    assert_eq!(app.ui.language, "zh");
-    assert_eq!(crate::i18n::tr(&app.ui.language, "File"), "文件");
+    run_ui(&mut app, "app.language", &json!({"lang": "es"})).unwrap().unwrap();
+    assert_eq!(app.ui.language, "es");
+    assert_eq!(crate::i18n::tr(&app.ui.language, "File"), "Archivo");
 
     app.run("file.new", json!({"pages": 4, "facingPages": true})).unwrap();
     let before = serde_json::to_value(&app.session.doc().unwrap().doc).unwrap();
@@ -856,10 +856,6 @@ fn interface_language_switches_and_validates() {
     assert_eq!(before, serde_json::to_value(&app.session.doc().unwrap().doc).unwrap());
     for (title, _) in menu_tree() {
         assert_ne!(crate::i18n::tr("ar", title), title, "{title}");
-    }
-    // Every menu title has a translation (Japanese never matches the English).
-    for (title, _) in menu_tree() {
-        assert_ne!(crate::i18n::tr("ja", title), title, "{title}");
     }
 
     run_ui(&mut app, "app.language", &json!({"lang": "pt-br"})).unwrap().unwrap();

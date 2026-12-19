@@ -491,10 +491,10 @@ mod tests {
     #[test]
     fn sdk_conditions_localized_create_remains_usable() {
         let mut app = app();
-        app.ui.language = "ja".into();
+        app.ui.language = "de".into();
         let mut h = harness(app, true);
         type_draft(&mut h, "日本語");
-        click(&mut h, Role::Button, crate::i18n::tr("ja", "New"));
+        click(&mut h, Role::Button, crate::i18n::tr("de", "New"));
         assert_eq!(h.state().session.doc().unwrap().doc.conditions[0].name, "日本語");
         assert_eq!(draft(&h), "");
         assert_eq!(condition_commands(&h).last().unwrap(), &("condition.new".into(), json!({"name": "日本語"})));

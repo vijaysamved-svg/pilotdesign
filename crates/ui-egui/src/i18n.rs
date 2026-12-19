@@ -14,7 +14,6 @@ mod de;
 mod fr;
 mod hu;
 mod it;
-mod ja;
 mod ka;
 mod pl;
 mod pt_br;
@@ -28,8 +27,6 @@ pub const LANGUAGES: &[(&str, &str)] = &[
     ("de", "Deutsch"),
     ("fr", "Français"),
     ("es", "Español"),
-    ("ja", "日本語"),
-    ("zh", "简体中文"),
     ("ar", "العربية"),
     ("pt-br", "Português (Brasil)"),
     ("it", "Italiano"),
@@ -45,7 +42,7 @@ pub const LANGUAGES: &[(&str, &str)] = &[
 /// The interface languages in the order the Preferences picker lists them: English first (the
 /// source language), then the rest by their own name with accents folded, so Čeština sits under
 /// C. Names in other scripts follow the Latin ones in code point order: Cyrillic, Arabic,
-/// Georgian, then the CJK languages.
+/// Georgian.
 pub fn picker_languages() -> Vec<(&'static str, &'static str)> {
     let mut rest: Vec<(&str, &str)> = LANGUAGES.iter().copied().filter(|(code, _)| !code.is_empty()).collect();
     rest.sort_by_cached_key(|(_, name)| name_sort_key(name));
@@ -68,8 +65,6 @@ fn column(lang: &str) -> Option<usize> {
         "de" => Some(0),
         "fr" => Some(1),
         "es" => Some(2),
-        "ja" => Some(3),
-        "zh" => Some(4),
         _ => None,
     }
 }
@@ -85,8 +80,7 @@ pub fn tr<'a>(lang: &str, s: &'a str) -> &'a str {
 /// Unknown languages and missing keys keep the source text; `tr` also handles blank entries.
 fn lookup<'a>(lang: &str, s: &'a str) -> &'a str {
     static GERMAN: OnceLock<HashMap<&str, &str>> = OnceLock::new();
-    static JAPANESE: OnceLock<HashMap<&str, &str>> = OnceLock::new();
-    static TRANSLATIONS: OnceLock<HashMap<&str, [&str; 5]>> = OnceLock::new();
+    static TRANSLATIONS: OnceLock<HashMap<&str, [&str; 3]>> = OnceLock::new();
     static ARABIC: OnceLock<HashMap<&str, &str>> = OnceLock::new();
     static UKRAINIAN: OnceLock<HashMap<&str, &str>> = OnceLock::new();
     static PORTUGUESE_BR: OnceLock<HashMap<&str, &str>> = OnceLock::new();
@@ -104,15 +98,10 @@ fn lookup<'a>(lang: &str, s: &'a str) -> &'a str {
     if lang == "ar" {
         return ARABIC.get_or_init(|| ar::TABLE.iter().copied().collect()).get(s).copied().unwrap_or(s);
     }
-    // The German and Japanese tables cover the whole interface; the shared table's German and Japanese
-    // columns are the fallback for keys added there after them.
+    // The German table covers the whole interface; the shared table's German
+    // column is the fallback for keys added there after it.
     if lang == "de"
         && let Some(text) = GERMAN.get_or_init(|| de::TABLE.iter().copied().collect()).get(s).copied().filter(|text| !text.trim().is_empty())
-    {
-        return text;
-    }
-    if lang == "ja"
-        && let Some(text) = JAPANESE.get_or_init(|| ja::TABLE.iter().copied().collect()).get(s).copied().filter(|text| !text.trim().is_empty())
     {
         return text;
     }
@@ -151,9 +140,9 @@ fn lookup<'a>(lang: &str, s: &'a str) -> &'a str {
 }
 
 /// Context-sensitive captions in the shared table's languages (columns as in [`TABLE`]).
-const CONTEXT: &[(&str, &str, [&str; 5])] = &[
+const CONTEXT: &[(&str, &str, [&str; 3])] = &[
     // A count of columns or rows, unlike the numbering field's "Number:".
-    ("Number:", "count", ["Anzahl:", "Nombre :", "Número:", "数:", "数量："]),
+    ("Number:", "count", ["Anzahl:", "Nombre :", "Número:"]),
 ];
 
 /// Context-sensitive UI captions; unsupported contexts keep the shared translation.
@@ -164,7 +153,6 @@ pub fn tr_context<'a>(lang: &str, s: &'a str, context: &str) -> &'a str {
         "ru" => ru::CONTEXT,
         "cs" => cs::CONTEXT,
         "pl" => pl::CONTEXT,
-        "ja" => ja::CONTEXT,
         "ar" => ar::CONTEXT,
         "sv" => sv::CONTEXT,
         _ => &[],

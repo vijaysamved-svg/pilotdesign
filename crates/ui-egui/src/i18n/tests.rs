@@ -9,7 +9,6 @@ const LANGUAGE_TABLES: &[(&str, &[(&str, &str)])] = &[
     ("fr", fr::TABLE),
     ("hu", hu::TABLE),
     ("it", it::TABLE),
-    ("ja", ja::TABLE),
     ("ka", ka::TABLE),
     ("pl", pl::TABLE),
     ("pt-br", pt_br::TABLE),
@@ -23,7 +22,6 @@ const CONTEXT_TABLES: &[(&str, &[(&str, &str, &str)])] = &[
     ("ar", ar::CONTEXT),
     ("cs", cs::CONTEXT),
     ("hu", hu::CONTEXT),
-    ("ja", ja::CONTEXT),
     ("pl", pl::CONTEXT),
     ("ru", ru::CONTEXT),
     ("sv", sv::CONTEXT),
@@ -31,10 +29,10 @@ const CONTEXT_TABLES: &[(&str, &[(&str, &str, &str)])] = &[
 ];
 
 /// The languages of the shared tables' columns, in column order.
-const SHARED_COLUMNS: [&str; 5] = ["de", "fr", "es", "ja", "zh"];
+const SHARED_COLUMNS: [&str; 3] = ["de", "fr", "es"];
 
-/// The German and Japanese tables translate the whole interface and win over the shared columns.
-const WHOLE_INTERFACE: [&str; 2] = ["de", "ja"];
+/// The German table translates the whole interface and wins over the shared column.
+const WHOLE_INTERFACE: [&str; 1] = ["de"];
 
 /// What `tr` shows for a row: an empty one is still untranslated.
 fn or_english<'a>(text: &'a str, english: &'a str) -> &'a str {
@@ -197,7 +195,6 @@ fn hungarian_catalog_glyphs_exist_in_the_bundled_ui_fonts() {
 #[test]
 fn translates_known_strings_and_keeps_the_rest() {
     assert_eq!(tr("de", "File"), "Datei");
-    assert_eq!(tr("ja", "Swatches"), "スウォッチ");
     assert_eq!(tr("fr", "Something new"), "Something new");
     assert_eq!(tr("", "File"), "File");
     assert_eq!(tr("ar", "File"), "ملف");
@@ -354,11 +351,9 @@ fn a_column_count_and_a_list_number_read_differently() {
     for (lang, count, numeral) in [
         ("hu", "Darabszám:", "Szám:"),
         ("de", "Anzahl:", "Zahl:"),
-        ("ja", "数:", "番号:"),
         ("uk", "Кількість:", "Номер:"),
         ("ar", "العدد:", "الرقم:"),
         ("fr", "Nombre :", "Numéro:"),
-        ("zh", "数量：", "编号："),
     ] {
         assert_eq!((tr_context(lang, "Number:", "count"), tr(lang, "Number:")), (count, numeral), "{lang}");
     }
@@ -652,10 +647,4 @@ fn czech_counts_use_the_plural_form_for_the_number() {
     }
     // A noun without plural forms keeps the plain translation.
     assert_eq!(count_label("cs", "a new noun", 3), "3 a new noun");
-}
-
-#[test]
-fn japanese_names_decimal_inches_as_indesign_does() {
-    // InDesign's Japanese unit lists (Preferences › Units & Increments) read デシマルインチ.
-    assert_eq!(tr("ja", pilotdesign_geom::units::Unit::InchesDecimal.label()), "デシマルインチ");
 }

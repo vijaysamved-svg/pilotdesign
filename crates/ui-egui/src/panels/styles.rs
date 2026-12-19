@@ -891,9 +891,9 @@ mod tests {
             for enabled in [true, false] {
                 let mut app = DesignApp::new(pilotdesign_engine::Session::new(), Default::default());
                 app.run("file.new", json!({})).unwrap();
-                app.ui.language = "ja".into();
+                app.ui.language = "de".into();
                 let mut h = text_style_harness(app, para, enabled);
-                let label = crate::i18n::tr("ja", "Create New Style from Selection");
+                let label = crate::i18n::tr("de", "Create New Style from Selection");
                 let control = h.get_by_role_and_label(egui::accesskit::Role::Button, label);
                 let size = control.rect().size();
                 assert!(
